@@ -56,6 +56,7 @@ import argparse
 import json
 import os
 import sys
+import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 
@@ -260,15 +261,19 @@ def check_solution(inst, routes):
 # Pricing
 # ---------------------------------------------------------------------------
 
-def price(inst, k, pi, sigma_k, T, forbid_mask, label_limit=0, max_cols=50):
+def price(inst, k, pi, sigma_k, T, forbid_mask, label_limit=0, max_cols=50, stop=None):
     """Elementary capacitated orienteering by labelling.
 
     Returns (columns, min_rc): columns are customer sequences with reduced cost
     < -RC_TOL (best max_cols of them), min_rc is the most negative reduced cost
     found (exact when label_limit == 0, else heuristic). Extensions that cannot
     beat reduced cost 0 are pruned, so min_rc is exact only below 0.
+    If stop[0] is set (by the solver's time-limit timer) the labelling stops
+    and None is returned.
     """
     d = inst.nd
+    if stop is None:
+        stop = np.zeros(1, np.uint8)
     allowed = np.array([j for j in range(d) if not (forbid_mask >> j) & 1], dtype=np.int64)
     prize = np.asarray(pi, dtype=np.float64)
     thr = -sigma_k + RC_TOL                 # need prize > thr for rc < -RC_TOL
@@ -276,8 +281,10 @@ def price(inst, k, pi, sigma_k, T, forbid_mask, label_limit=0, max_cols=50):
     topadd = np.zeros(inst.Q + 1)           # topadd[r]: best prize from r more customers
     for r in range(1, inst.Q + 1):
         topadd[r] = topadd[r - 1] + (pos[r - 1] if r - 1 < len(pos) else 0.0)
-    node, par, pz = _label(inst.t_arr, inst.h_arr[k], prize, allowed, T + T_TOL, inst.Q,
-                           thr, topadd, label_limit, (d + 63) // 64)
+    node, par, pz, aborted = _label(inst.t_arr, inst.h_arr[k], prize, allowed, T + T_TOL, inst.Q,
+                                    thr, topadd, label_limit, (d + 63) // 64, stop)
+    if aborted:
+        return None
     good = np.nonzero(pz[1:] > thr)[0] + 1   # skip the root (the empty route)
     if len(good) == 0:
         return [], 0.0
@@ -307,14 +314,16 @@ def _grow2(a, cap):
 
 
 @njit(cache=True, nogil=True)
-def _label(t, h, prize, allowed, tmax, Q, thr, topadd, label_limit, W):
+def _label(t, h, prize, allowed, tmax, Q, thr, topadd, label_limit, W, stop):
     """Labelling kernel. Label 0 is the root (vehicle at its supplier, time 0);
     extending the root to customer j costs h[j], any other extension t[i][j].
     Labels are created level by level (number of customers), so processing
     them in creation order is a valid label-setting order: a label can only be
     dominated by one with no more customers.
     Masks are W words of 64 bits: vm = visited, um = visited | unreachable.
-    Returns (node, parent, prize) for every label created."""
+    stop[0] is polled every 4096 processed labels (set when the time limit is reached).
+    Returns (node, parent, prize) for every label created, and whether the
+    labelling was aborted at the deadline (then the labels are incomplete)."""
     d = t.shape[0]
     one = np.uint64(1)
     full = ~np.uint64(0)
@@ -342,6 +351,8 @@ def _label(t, h, prize, allowed, tmax, Q, thr, topadd, label_limit, W):
     L = 1
     q = 0
     while q < L:
+        if (q & 4095) == 4095 and stop[0]:
+            return node[:L], par[:L], pz[:L], True
         if not alive[q]:
             q += 1
             continue
@@ -428,7 +439,7 @@ def _label(t, h, prize, allowed, tmax, Q, thr, topadd, label_limit, W):
             n_alive[l] += 1
             L += 1
         q += 1
-    return node[:L], par[:L], pz[:L]
+    return node[:L], par[:L], pz[:L], False
 
 
 # ---------------------------------------------------------------------------
@@ -502,6 +513,12 @@ class Solver:
         self.inst = inst
         self.master = Master(inst)
         self.deadline = time.time() + timelimit
+        # set at the deadline; the labelling kernel polls it so that a single
+        # long pricing call cannot overrun the time limit
+        self.stop = np.zeros(1, np.uint8)
+        self._timer = threading.Timer(max(timelimit, 0.0), self.stop.fill, args=(1,))
+        self._timer.daemon = True
+        self._timer.start()
         self.verbose = verbose
         self.pool_ip_time = pool_ip_time
         self.threads = threads
@@ -537,11 +554,16 @@ class Solver:
             added, exact = 0, False
             for limit in (8, 0):             # heuristic labelling first, then exact
                 rc_sum = 0.0
-                job = lambda k: price(inst, k, pi, sigma[k], T, forbid[k], label_limit=limit)
+                job = lambda k: price(inst, k, pi, sigma[k], T, forbid[k], label_limit=limit,
+                                      stop=self.stop)
                 if self.pool is None:
                     results = map(job, range(inst.nv))
                 else:
                     results = self.pool.map(job, range(inst.nv))   # yields in vehicle order
+                results = list(results)
+                if any(res is None for res in results):     # pricing hit the time limit
+                    self.stats["pricing_time"] += time.time() - t0
+                    return "timeout", None
                 for k, (seqs, min_rc) in enumerate(results):
                     rc_sum += min_rc
                     for seq in seqs:
