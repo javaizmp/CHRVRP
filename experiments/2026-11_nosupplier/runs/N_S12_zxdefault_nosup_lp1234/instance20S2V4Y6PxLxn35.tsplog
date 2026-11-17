@@ -1,0 +1,48 @@
+Version identifier: 22.1.1.0 | 2022-11-27 | 9160aff4d
+CPXPARAM_Read_DataCheck                          1
+CPXPARAM_Threads                                 6
+CPXPARAM_RandomSeed                              10
+CPXPARAM_TimeLimit                               3600
+Parallel mode: deterministic, using up to 6 threads for concurrent optimization:
+ * Starting dual Simplex on 1 thread...
+ * Starting Barrier on 4 threads...
+ * Starting primal Simplex on 1 thread...
+Tried aggregator 1 time.
+LP Presolve eliminated 10987 rows and 13116 columns.
+Reduced LP has 37023 rows, 35365 columns, and 144317 nonzeros.
+Presolve time = 0.06 sec. (78.95 ticks)
+
+Iteration log . . .
+Iteration:     1   Dual objective     =            88.545679
+Perturbation started.
+Iteration:   101   Dual objective     =            88.545679
+Iteration:   504   Dual objective     =            88.545692
+Iteration:   897   Dual objective     =            88.545695
+Iteration:  1230   Dual objective     =            88.545697
+Iteration:  1525   Dual objective     =            88.545698
+Iteration:  1791   Dual objective     =            88.545700
+Iteration:  2063   Dual objective     =            88.545702
+Iteration:  2362   Dual objective     =            88.545703
+Iteration:  2610   Dual objective     =            88.545705
+Iteration:  2892   Dual objective     =            88.545706
+Iteration:  3187   Dual objective     =            88.545708
+Iteration:  3442   Dual objective     =            88.545709
+Iteration:  3674   Dual objective     =            88.545711
+Iteration:  3954   Dual objective     =            88.545712
+Iteration:  4190   Dual objective     =            88.545714
+Iteration:  4465   Dual objective     =            88.545717
+Iteration:  4735   Dual objective     =            88.545718
+Iteration:  4981   Dual objective     =            88.545720
+Iteration:  5227   Dual objective     =            88.545721
+Iteration:  5487   Dual objective     =            88.545722
+Iteration:  5747   Dual objective     =            88.545724
+Iteration:  6020   Dual objective     =            88.545727
+Iteration:  6317   Dual objective     =            88.545730
+Iteration:  6592   Dual objective     =            88.545732
+Iteration:  6853   Dual objective     =            88.545736
+Iteration:  7122   Dual objective     =            88.545738
+Iteration:  7422   Dual objective     =            88.545739
+Removing perturbation.
+
+Barrier solved model.
+

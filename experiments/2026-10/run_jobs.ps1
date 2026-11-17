@@ -7,7 +7,8 @@
 #   * keeps Windows awake while running
 param([string]$Only = '',         # optional wildcard on job id, e.g. 'P1_*_bp'
       [int]$TimeLimit = 3600,       # lower only for smoke tests
-      [string]$RunsDir = '')        # default: .\runs (results.csv/progress.txt sit next to it)
+      [string]$RunsDir = '',        # default: .\runs (results.csv/progress.txt sit next to it)
+      [string]$JobsCsv = '')        # default: .\jobs.csv (other campaigns pass their own, with -RunsDir)
 $ErrorActionPreference = 'Stop'
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
 $root = Split-Path -Parent (Split-Path -Parent $here)     # project root (instance paths in jobs.csv are relative to it)
@@ -25,7 +26,7 @@ Add-Type -Namespace W -Name P -MemberDefinition '[DllImport("kernel32.dll")] pub
 $runs = $(if ($RunsDir) { $RunsDir } else { "$here\runs" }); New-Item -ItemType Directory -Force $runs | Out-Null
 $resCsv = "$(Split-Path -Parent $runs)\results$(if ($RunsDir) { '_' + (Split-Path -Leaf $runs) }).csv"
 $progress = "$(Split-Path -Parent $runs)\progress$(if ($RunsDir) { '_' + (Split-Path -Leaf $runs) }).txt"
-$jobs = Import-Csv "$here\jobs.csv"
+$jobs = Import-Csv $(if ($JobsCsv) { $JobsCsv } else { "$here\jobs.csv" })
 if ($Only) { $jobs = $jobs | Where-Object { $_.id -like $Only } }
 
 function Read-Lines($f) { if (Test-Path $f) { [string[]](Get-Content $f) } else { $null } }   # plain strings, so result.json holds values not PS objects
@@ -53,6 +54,7 @@ foreach ($j in $jobs) {
     $env:CHRVRP_LB = $(if ($j.LB) { $j.LB } else { '0' }); $env:CHRVRP_BETATIGHT = $j.BETATIGHT
     $env:CHRVRP_LPREL = $(if ($j.LPREL -eq '1') { '1' } else { '' })
     $env:CHRVRP_FORCED_VEHICLES = ''; $env:CHRVRP_WRITELP = ''
+    $env:CHRVRP_SEED = $j.seed          # optional column (CPLEX random seed); empty = solver default
     switch -Wildcard ($j.method) {
         'bp'      { $args_ = @("`"$src\bp_chrvrp.py`"", $file, $j.Q, '--threads', $THREADS, '--timelimit', $TIMELIMIT, '--quiet') }
         'azf'     { $args_ = @("`"$src\expt_agg.py`"", $file, 0, $j.Q) }
@@ -82,6 +84,7 @@ foreach ($j in $jobs) {
                      BETATIGHT = $j.BETATIGHT; LPREL = $j.LPREL; Q = $j.Q; threads = $THREADS
                      status = ''; obj = ''; time = ''; gap = ''; bound = ''; nodes = ''; lp = ''
                      wall = [math]::Round($wall, 1); exit = $p.ExitCode; killed = $killed }
+    if ($j.seed) { $r.seed = $j.seed }
     if ($j.LPREL -eq '1') {
         $l = Read-Lines "$dir\${file}lprel"
         if ($l) { $r.lp = $l[0]; $r.status = $l[1] }

@@ -1,0 +1,121 @@
+% Results of the 2026-11 supplier-layer test (experiments/2026-11_nosupplier).
+% Standalone note: compile with pdflatex in a scratch folder (build files are not kept).
+% Numbers from results_runs.csv via summarize.py (run 2026-11-13).
+\documentclass[11pt]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{multirow}
+
+\title{Removing the supplier layer from the arc-based formulation $\texttt{D}_{z-x}$}
+\date{13 November 2026}
+
+\begin{document}
+\maketitle
+
+\section*{Question}
+The branch-and-price replaces the supplier layer by the first-arc lengths
+\[
+h_k(j) = \min_{s \in N_s} \left( t_{k_d s} + t_{sj} \right), \qquad k \in K,\ j \in N_d .
+\]
+Can the same reduction be used in the arc-based formulations, and does it make the best arc-based
+method (branch-and-cut with GSEC on $\texttt{D}_{z-x}$) faster?
+
+\section*{Reduced model}
+The supplier nodes are removed from $N$. Each vehicle $k$ drives from its depot $k_d$ directly to its
+first demand node $j$, and the arc $(k_d, j)$ has length $h_k(j)$ in the objective constraint
+\eqref{eq:zx}. This is possible because the arc variables are indexed by vehicle; in the aggregated
+model it also works because each depot belongs to one vehicle. All other arcs keep their travel times.
+\begin{equation}
+\sum_{j \in N_d} h_k(j)\, x^k_{k_d j} + \sum_{(i,j) \in A,\ i \neq k_d,\ j \notin N_k} t_{ij}\, x^k_{ij} \le z
+\qquad \forall k \in K. \label{eq:zx}
+\end{equation}
+Changes with respect to $\texttt{D}_{z-x}$ in the paper:
+\begin{itemize}
+  \item constraint (da5) is dropped (at most one arc leaves $k_d$ already follows from the degree constraints);
+  \item the two-node subtour constraints (da8) are kept for pairs of demand nodes only, so the
+        one-customer route $k_d \to j \to k_d$ is allowed;
+  \item the capacity constraint (da9) has right-hand side $Q + 1$ instead of $Q + 2$;
+  \item the lower bounds are the projections of LB1--LB4 (using $\sum_{s} w^k_s = w^k_{k_d}$):
+        LB1 becomes $z \ge h_k(m)\, w^k_m$; LB2 and LB3 keep their constants;
+        LB4 becomes $z \ge \min_{s} \left( t_{k_d s} + t_{s,\mu} \right) w^k_{k_d}$.
+\end{itemize}
+The integer optimum is unchanged. Mapping a solution of the LP relaxation with suppliers to the reduced
+model ($x^k_{k_d j} = \sum_s x^k_{sj}$) costs no more, since $t_{k_d s} + t_{sj} \ge h_k(j)$, and routing
+through the best supplier maps back at equal cost. The only difference is the capacity row, which is
+tighter in the reduced model when $w^k_{k_d}$ is fractional. So the LP bound can only improve, and by
+little.
+
+\section*{Experiment}
+Instances S1--S20 (10 and 20 demand nodes), branch-and-cut with GSEC on $\texttt{D}_{z-x}$ with LB1--LB4,
+6 threads, time limit 3600\,s. Both variants were run with the same code, each with 5 CPLEX random seeds
+(10, 1, 2, 3, 4), because node counts vary strongly with the seed. LP relaxations are of the compact
+$\texttt{D}_{z-x}$ model, without lower bounds and with LB1--LB4. Modes \texttt{zxgsec} and
+\texttt{zxgsec\_nosup} (\texttt{zxdefault}, \texttt{zxdefault\_nosup} for the LP) of
+\texttt{src/expt1\_fast.py}. Other processes used about four cores during the runs, so differences of
+a few seconds are within noise.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{$\texttt{D}_{z-x}$ with suppliers (S) and without the supplier layer (R). Times and nodes are medians over 5 seeds.}
+\label{tab:nosup}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{l rr rr rr rr r}
+\toprule
+& \multicolumn{2}{c}{LP, no LB} & \multicolumn{2}{c}{LP, LB1--4} & \multicolumn{2}{c}{Time (s)} & \multicolumn{2}{c}{Nodes} & \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7} \cmidrule(lr){8-9}
+Inst. & S & R & S & R & S & R & S & R & Optimum \\
+\midrule
+S1  & 90.49  & 90.56  & 91.51  & 91.51  & 0.16  & 0.16  & 70    & 51     & 117.89 \\
+S2  & 95.87  & 95.87  & 95.87  & 95.87  & 0.16  & 0.13  & 83    & 49     & 120.42 \\
+S3  & 95.56  & 95.56  & 95.56  & 95.56  & 0.19  & 0.15  & 224   & 188    & 124.78 \\
+S4  & 92.62  & 92.62  & 98.25  & 98.25  & 0.17  & 0.15  & 51    & 70     & 118.17 \\
+S5  & 80.09  & 80.09  & 80.09  & 80.09  & 0.20  & 0.18  & 491   & 705    & 119.72 \\
+S6  & 74.76  & 74.76  & 76.02  & 76.02  & 0.21  & 0.21  & 504   & 615    & 112.44 \\
+S7  & 92.20  & 92.20  & 92.20  & 92.20  & 0.15  & 0.13  & 214   & 186    & 119.89 \\
+S8  & 87.51  & 87.51  & 90.43  & 90.43  & 0.16  & 0.17  & 245   & 335    & 118.98 \\
+S9  & 85.81  & 85.81  & 93.84  & 93.84  & 0.20  & 0.19  & 109   & 136    & 116.10 \\
+S10 & 87.55  & 87.55  & 87.55  & 87.55  & 0.13  & 0.11  & 37    & 12     & 109.16 \\
+\midrule
+S11 & 92.44  & 92.44  & 92.44  & 92.44  & 11.59 & 14.74 & 14176 & 28267  & 124.78 \\
+S12 & 101.02 & 101.02 & 101.02 & 101.02 & 6.43  & 5.58  & 5132  & 5750   & 133.73 \\
+S13 & 94.95  & 94.95  & 94.95  & 94.95  & 9.49  & 11.19 & 13854 & 22017  & 125.53 \\
+S14 & 98.70  & 98.70  & 98.70  & 98.70  & 1.28  & 1.43  & 1456  & 2599   & 128.13 \\
+S15 & 87.67  & 87.67  & 87.67  & 87.67  & 6.31  & 4.09  & 6433  & 4083   & 119.51 \\
+S16 & 95.14  & 95.14  & 95.14  & 95.14  & 13.12 & 33.01 & 16792 & 70134  & 124.71 \\
+S17 & 87.79  & 87.79  & 87.79  & 87.79  & 40.22 & 49.76 & 73388 & 108608 & 123.47 \\
+S18 & 86.82  & 86.82  & 86.82  & 86.82  & 3.08  & 2.53  & 1743  & 2243   & 113.00 \\
+S19 & 98.70  & 98.70  & 98.70  & 98.70  & 39.66 & 26.68 & 98156 & 62828  & 129.48 \\
+S20 & 101.70 & 101.81 & 101.70 & 101.81 & 8.63  & 7.78  & 18181 & 17947  & 129.08 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section*{Results}
+\begin{itemize}
+  \item Both variants find the optimum on every instance and every seed.
+  \item The LP bound with LB1--LB4 is identical on 19 of 20 instances and rises slightly on S20
+        (101.70 to 101.81). Without lower bounds it also rises slightly on S1 (90.49 to 90.56). Both
+        gains come from the tighter capacity row. The bound remains far below the optimum
+        (for example 92.44 against 124.78 on S11).
+  \item On S1--S10 all runs take less than 0.25\,s and the differences are a few hundredths of a second.
+  \item On S11--S20 the sum of the mean times per instance is 148\,s with suppliers and 168\,s without.
+        The reduced model is clearly faster on S15 and S19 and clearly slower on S11, S13, S16 and S17
+        (on S16 it needs about four times as many nodes). Over all 100 runs per variant the mean time is
+        7.50\,s with suppliers and 8.48\,s without.
+  \item By median time the reduced model is faster on 12 of the 20 instances, mostly on S1--S10, where
+        the differences are negligible.
+\end{itemize}
+
+\section*{Conclusion}
+The reduction to first-arc lengths $h_k(j)$ is valid for the arc-based formulations and leaves the
+integer optimum unchanged, but it does not improve the best arc-based method: the LP bound is
+essentially the same and the branch-and-cut is not faster. With two suppliers per instance the model
+becomes only slightly smaller, and the difficulty of the arc-based models lies in their weak LP
+relaxation, which the reduction does not change. The advantage of the branch-and-price therefore does not
+come from removing the supplier layer. This supports keeping the supplier layer in the arc-based
+formulations, as stated in the paper (comparability with the model of Parappathodi et al.\ and
+extension to limited stock or reloading at the supply points).
+
+\end{document}

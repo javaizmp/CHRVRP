@@ -1,0 +1,7 @@
+Lower Bound 1: Active (no suppliers)
+Lower Bound 2: Active (no suppliers)
+Lower Bound 3 active (no suppliers, mu=2, kappa=3)
+Lower Bound 4 Active (no suppliers, mu=2)
+### using zxgsec_nosup ###
+### using GSEC only, no Benders cuts (D_z-x) ###
+Objective value = 124.77534182343125

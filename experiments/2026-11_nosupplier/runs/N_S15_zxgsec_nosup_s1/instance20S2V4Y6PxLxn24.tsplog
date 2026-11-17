@@ -1,0 +1,62 @@
+Version identifier: 22.1.1.0 | 2022-11-27 | 9160aff4d
+CPXPARAM_Read_DataCheck                          1
+CPXPARAM_Threads                                 6
+CPXPARAM_RandomSeed                              1
+CPXPARAM_TimeLimit                               3600
+Legacy callback                                  LD
+Warning: Control callbacks may disable some MIP features.
+Lazy constraint(s) or lazy constraint/branch callback is present.
+    Disabling dual reductions (CPX_PARAM_REDUCE) in presolve.
+    Disabling presolve reductions that prevent crushing forms (CPX_PARAM_PREREFORM).
+         Disabling repeat represolve because of lazy constraint/incumbent callback.
+Tried aggregator 1 time.
+MIP Presolve eliminated 91 rows and 552 columns.
+MIP Presolve modified 86 coefficients.
+Reduced MIP has 1839 rows, 1849 columns, and 13218 nonzeros.
+Reduced MIP has 1848 binaries, 0 generals, 0 SOSs, and 0 indicators.
+Presolve time = 0.00 sec. (7.33 ticks)
+Probing time = 0.00 sec. (3.36 ticks)
+Clique table members: 6170.
+MIP emphasis: balance optimality and feasibility.
+MIP search method: traditional branch-and-cut.
+Parallel mode: deterministic, using up to 6 threads.
+Root relaxation solution time = 0.08 sec. (187.14 ticks)
+
+        Nodes                                         Cuts/
+   Node  Left     Objective  IInf  Best Integer    Best Bound    ItCnt     Gap         Variable B NodeID Parent  Depth
+
+      0     0       86.4581   183                     86.4581       18         
+      0     0      106.9128   101                    Cuts: 18      225         
+      0     0      106.9128   103                 ZeroHalf: 1      228         
+      0     0      106.9128   103                 ZeroHalf: 3      229         
+      0     2      109.9070   114                    106.9128      229                                 0             0
+Elapsed time = 0.44 sec. (927.49 ticks, tree = 0.02 MB, solutions = 0)
+      4     5      110.8067   129                    109.9567      350             x_13_114_118 D     18     12      3
+     32    20      121.5566   141                    110.8592     1606             x_12_119_113 D     26     20      6
+*    72+   28                          148.7026      110.8592            25.45%
+     90    78      122.6356   111      148.7026      110.8592     6601   25.45%    x_11_119_113 D     86     80     12
+    210   137      130.0660    76      148.7026      110.8592     9699   25.45%     x_11_106_11 D    254    236     32
+    336   226      124.0604    53      148.7026      111.3030    15072   25.15%    x_12_119_113 U    323    311     17
+    553   346      141.0844    30      148.7026      111.6555    18795   24.91%    x_11_106_116 U    682    670     46
+*   589   339      integral     0      147.1795      111.6555    18299   24.14%    x_12_116_108 D    600    594     80
+*   608   348      integral     0      145.9762      111.8481    19094   23.38%    x_10_106_100 U    581    569     53
+*   663   472      integral     0      144.9627      111.8481    21944   22.84%    x_10_100_106 U    593    575     54
+*   682+  412                          120.9662      111.8481             7.54%
+*   770   204      integral     0      120.7345      112.1247    22831    7.13%
+*  1726+  625                          119.5069      114.2717             4.38%
+   1822   657      116.9527    68      119.5069      114.7438    55444    3.99%        w_13_118 D   1909   1903     14
+Elapsed time = 2.23 sec. (3507.09 ticks, tree = 4.49 MB, solutions = 9)
+
+Implied bound cuts applied:  5
+Zero-half cuts applied:  3
+Gomory fractional cuts applied:  1
+User cuts applied:  39
+
+Root node processing (before b&c):
+  Real time             =    0.44 sec. (915.67 ticks)
+Parallel b&c, 6 threads:
+  Real time             =    2.41 sec. (3386.78 ticks)
+  Sync time (average)   =    0.34 sec.
+  Wait time (average)   =    0.00 sec.
+                          ------------
+Total (root+branch&cut) =    2.84 sec. (4302.45 ticks)

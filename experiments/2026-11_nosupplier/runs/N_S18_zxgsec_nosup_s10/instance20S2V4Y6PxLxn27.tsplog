@@ -1,0 +1,63 @@
+Version identifier: 22.1.1.0 | 2022-11-27 | 9160aff4d
+CPXPARAM_Read_DataCheck                          1
+CPXPARAM_Threads                                 6
+CPXPARAM_RandomSeed                              10
+CPXPARAM_TimeLimit                               3600
+Legacy callback                                  LD
+Warning: Control callbacks may disable some MIP features.
+Lazy constraint(s) or lazy constraint/branch callback is present.
+    Disabling dual reductions (CPX_PARAM_REDUCE) in presolve.
+    Disabling presolve reductions that prevent crushing forms (CPX_PARAM_PREREFORM).
+         Disabling repeat represolve because of lazy constraint/incumbent callback.
+Tried aggregator 1 time.
+MIP Presolve eliminated 101 rows and 552 columns.
+MIP Presolve modified 66 coefficients.
+Reduced MIP has 1829 rows, 1849 columns, and 13198 nonzeros.
+Reduced MIP has 1848 binaries, 0 generals, 0 SOSs, and 0 indicators.
+Presolve time = 0.00 sec. (7.32 ticks)
+Probing time = 0.02 sec. (3.27 ticks)
+Clique table members: 6160.
+MIP emphasis: balance optimality and feasibility.
+MIP search method: traditional branch-and-cut.
+Parallel mode: deterministic, using up to 6 threads.
+Root relaxation solution time = 0.08 sec. (177.34 ticks)
+
+        Nodes                                         Cuts/
+   Node  Left     Objective  IInf  Best Integer    Best Bound    ItCnt     Gap         Variable B NodeID Parent  Depth
+
+      0     0       83.8267   185                     83.8267     1724         
+      0     0       99.7670    96                    Cuts: 51     1901         
+*     0+    0                          174.5233       99.7670            42.83%
+      0     2      105.2066    93      174.5233       99.7670     1901   42.83%                        0             0
+Elapsed time = 0.42 sec. (878.57 ticks, tree = 0.02 MB, solutions = 1)
+      2     4      106.4936   115      174.5233      105.9827     2056   39.27%        w_10_118 D     12      6      2
+     16    15      114.7739    38      174.5233      105.9827     2375   39.27%     x_10_117_10 D     37     31     11
+*    25+    1                          172.8411      105.9827            38.68%
+     34    27      114.4199   103      172.8411      106.5012     3307   38.38%        w_11_103 U     22     10      4
+*    46+   21                          172.5446      106.9582            38.01%
+     87    61      144.9242    86      172.5446      106.9624     8858   38.01%        w_10_105 U    156    144     19
+*   122+   75                          150.0860      106.9624            28.73%
+*   123+   78                          144.3367      106.9624            25.89%
+    176   148      142.3045    33      144.3367      106.9624    15619   25.89%    x_10_112_109 N    258    246     32
+*   198+  125                          133.5921      106.9898            19.91%
+    282   199      111.2352    96      133.5921      106.9898    18839   19.91%        w_10_103 D    167    161     11
+    534   326      124.5358    92      133.5921      107.1802    22925   19.77%    x_12_101_106 D    702    696     40
+    813   438      112.0671    80      133.5921      107.4049    26953   19.60%        w_10_103 D   1068   1062     16
+   1240   752      123.4085    74      133.5921      107.5279    34588   19.51%        w_10_106 D    974    968     23
+*  1274+  573                          126.6889      107.5279            15.12%
+*  1708+  951                          118.9607      107.9756             9.23%
+*  1835+  458                          113.0666      107.9756             4.50%
+*  1933+  224                          113.0004      108.6627             3.84%
+
+Implied bound cuts applied:  7
+Zero-half cuts applied:  1
+User cuts applied:  34
+
+Root node processing (before b&c):
+  Real time             =    0.41 sec. (867.23 ticks)
+Parallel b&c, 6 threads:
+  Real time             =    2.14 sec. (2866.58 ticks)
+  Sync time (average)   =    0.38 sec.
+  Wait time (average)   =    0.00 sec.
+                          ------------
+Total (root+branch&cut) =    2.55 sec. (3733.81 ticks)

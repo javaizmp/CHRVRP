@@ -1,0 +1,32 @@
+Version identifier: 22.1.1.0 | 2022-11-27 | 9160aff4d
+CPXPARAM_Read_DataCheck                          1
+CPXPARAM_Threads                                 6
+CPXPARAM_RandomSeed                              10
+CPXPARAM_TimeLimit                               3600
+Parallel mode: deterministic, using up to 6 threads for concurrent optimization:
+ * Starting dual Simplex on 1 thread...
+ * Starting Barrier on 4 threads...
+ * Starting primal Simplex on 1 thread...
+Tried aggregator 1 time.
+LP Presolve eliminated 1497 rows and 1953 columns.
+Reduced LP has 3979 rows, 3664 columns, and 15100 nonzeros.
+Presolve time = 0.00 sec. (8.40 ticks)
+Initializing dual steep norms . . .
+
+Iteration log . . .
+Iteration:     1   Dual objective     =             0.000000
+Perturbation started.
+Iteration:   101   Dual objective     =             0.000000
+Iteration:   212   Dual objective     =             0.000052
+Iteration:   334   Dual objective     =             0.001411
+Iteration:   471   Dual objective     =            78.146283
+Iteration:   649   Dual objective     =            80.074287
+Iteration:   799   Dual objective     =            89.240125
+Iteration:   964   Dual objective     =            89.959593
+Iteration:  1109   Dual objective     =            90.539890
+Iteration:  1266   Dual objective     =            90.721233
+Iteration:  1399   Dual objective     =            92.265307
+Removing perturbation.
+
+Dual simplex solved model.
+

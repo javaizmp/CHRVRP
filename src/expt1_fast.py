@@ -57,7 +57,13 @@ RUN_MODES = {
     "zxgsec":     {"runcode": 2, "model": "zx"},
     "zftbend":    {"runcode": 2, "model": "zf"},
     "zfautobend": {"runcode": 1, "model": "zf"},
+    # Supplier layer removed: each vehicle k drives straight from its depot to
+    # its first customer j at cost h_k(j) = min_s [t(k_d,s) + t(s,j)], as in
+    # bp_chrvrp.py. Same models otherwise (see MILP.reduce_suppliers()).
+    "zxdefault_nosup": {"runcode": 0, "model": "zx", "nosup": True},
+    "zxgsec_nosup":    {"runcode": 2, "model": "zx", "nosup": True},
 }
+NOSUP = False
 
 MODE = "zftbend"  # default when run interactively (i.e. not via main()/CLI)
 MODEL = RUN_MODES[MODE]["model"]
@@ -448,6 +454,8 @@ def usage(filename1,runcode,capacitym):
             self.N = self.Ns + self.Nd + self.Nv
             self.Ndot = self.Ns + self.Nd
             self.vehicle_cap = capacitym
+            if NOSUP:
+                self.reduce_suppliers()
 
             self.x = []
             self.w = []
@@ -520,6 +528,48 @@ def usage(filename1,runcode,capacitym):
                 return candidate2[p]
             elif mode == 2:
                 return max(candidate.values())
+
+        def reduce_suppliers(self):
+            """Remove the supplier layer (run modes *_nosup).
+
+            Every lower-bound constant is computed first on the full instance,
+            so LB1-LB4 are the projections of the bounds used with suppliers:
+              LB1: z >= h_k(m) w^k_m
+              LB2, LB3: same constants
+              LB4: z >= min_s [t(k_d,s) + t_{s,mu}] w^k_{k_d}  (sum_s w^k_s = w^k_{k_d})
+            Then suppliers are dropped from N and dist, and self.h[v][j] holds
+            the first-arc length from depot v to the j-th demand node.
+            """
+            s, d, dist = self.s, self.d, self.dist
+            self.h = [[min(dist[s + d + v][i] + dist[i][s + j] for i in range(s))
+                       for j in range(d)] for v in range(self.v)]
+            mu = max(d - (self.v - 1) * self.vehicle_cap, 0)
+            pre = {'lb2': max(min(self.h[v][j] for v in range(self.v)) for j in range(d)),
+                   'lam1': [min(row) for row in self.h],
+                   'link2': self.linkdistances(mode=2, p=1)}
+            lb4 = []
+            for v in range(self.v):
+                c = []
+                for i in range(s):
+                    t_mu = (self.linkdistances(mode=3, p=self.N[i]) if mu >= 2
+                            else min(dist[i][s + j] for j in range(d)))
+                    c.append(dist[s + d + v][i] + t_mu)
+                lb4.append(min(c))
+            pre['lb4'] = lb4
+            self.pre = pre
+            self._linkdist_cache = None
+            self.dist = [row[s:] for row in dist[s:]]
+            self.s = 0
+            self.Ns = []
+            self.N = self.Nd + self.Nv
+            self.Ndot = list(self.Nd)
+
+        def arc_time(self, v, i, k):
+            """Travel time of arc (i,k) for vehicle v (positions in N); the arc
+            from v's own depot to a customer costs h instead of t without suppliers."""
+            if NOSUP and i == self.s + self.d + v and k < self.d:
+                return self.h[v][k]
+            return self.dist[i][k]
 
         def addDesignVars(self):
             global name
@@ -633,7 +683,7 @@ def usage(filename1,runcode,capacitym):
             #C4 = Each vehicle visits at most one supply point (paper da5);
             # "= 1" with CHRVRP_FORCED_VEHICLES=1
             # sum_[j in Ns] {w[v][j]} <= 1 forall v in V
-            for v in (self.Nv):
+            for v in ([] if NOSUP else self.Nv):
                 thevars = []
                 thecoeffs = []
                 for j in (self.Ns):
@@ -648,7 +698,8 @@ def usage(filename1,runcode,capacitym):
 
             # C5 = Vehicle cannot visit customer directly (needed once C4 is "<= 1")
             # sum_[j in Nd] {x[v][v][j]} = 0 forall v in V
-            for v in (self.Nv):
+            # (without suppliers this arc is the first leg, so C5 is dropped)
+            for v in ([] if NOSUP else self.Nv):
                 thevars = []
                 thecoeffs = []
                 for j in (self.Nd):
@@ -703,6 +754,10 @@ def usage(filename1,runcode,capacitym):
                     for j in range(len(self.N)):
                         thevars = []
                         thecoeffs = []
+                        # without suppliers, k_d -> j -> k_d is a valid one-customer
+                        # route, so C8 (paper da8) is kept for demand pairs only
+                        if NOSUP and (i >= self.d or j >= self.d):
+                            continue
                         if i!=j:
                             thevars.append(self.x[v][i][j])
                             thecoeffs.append(1)
@@ -728,7 +783,7 @@ def usage(filename1,runcode,capacitym):
                 self.problem.linear_constraints.add(names=[constrname],
                                            lin_expr=[cplex.SparsePair(thevars, thecoeffs)],
                                            senses=["L"],
-                                           rhs=[self.vehicle_cap + 2])
+                                           rhs=[self.vehicle_cap + (1 if NOSUP else 2)])
             # C10 = If any node is visted by a vehicle, then the vehicle should have started
             # w[v][i] <= w[v][d(v)] forall v in V, i in N
             for v in range(len(self.Nv)):
@@ -762,7 +817,7 @@ def usage(filename1,runcode,capacitym):
                             if self.N[i] != j:
                                 k = self.N.index(j)
                                 thevars.append(self.x[v][i][k])
-                                thecoeffs.append(self.dist[i][k])
+                                thecoeffs.append(self.arc_time(v, i, k))
                     thevars = thevars + self.z
                     thecoeffs = thecoeffs + [-1]
                     constrname = "C13b_" + str(self.Nv[v])
@@ -771,6 +826,10 @@ def usage(filename1,runcode,capacitym):
                                                         senses=["L"],
                                                         rhs=[0])
 
+
+            if NOSUP:
+                self.add_lower_bounds_nosup()
+                return
 
             if lowerb1 == 1:
                 print('Lower Bound 1: Active')
@@ -856,6 +915,35 @@ def usage(filename1,runcode,capacitym):
                                                         lin_expr=[cplex.SparsePair(thevars, thecoeffs)],
                                                         senses=["L"],
                                                         rhs=[0.0])
+
+        def add_lower_bounds_nosup(self):
+            """LB1-LB4 without suppliers, as projected in reduce_suppliers()."""
+            pre = self.pre
+            mu = max(self.d - (self.v - 1) * self.vehicle_cap, 0)
+            kappa = -(-self.d // self.vehicle_cap)
+            def zrow(name, var, coef):
+                self.problem.linear_constraints.add(
+                    names=[name], lin_expr=[cplex.SparsePair([var] + self.z, [coef, -1.0])],
+                    senses=["L"], rhs=[0.0])
+            if lowerb1 == 1:
+                print('Lower Bound 1: Active (no suppliers)')
+                for v in range(len(self.Nv)):
+                    for m in range(self.d):
+                        zrow("C16a_%d.%d" % (self.Nv[v], self.N[m]), self.w[v][m], self.h[v][m])
+            if lowerb2 == 1:
+                print('Lower Bound 2: Active (no suppliers)')
+                self.problem.linear_constraints.add(names=["C17b_"],
+                    lin_expr=[cplex.SparsePair(list(self.z), [1.0])], senses=["G"], rhs=[pre['lb2']])
+            if lowerb3 == 1:
+                print('Lower Bound 3 active (no suppliers, mu=%d, kappa=%d)' % (mu, kappa))
+                lb = pre['link2'] if mu >= 2 else (max(pre['lam1']) if mu == 1 else 0.0)
+                lb = max(lb, sorted(pre['lam1'])[kappa - 1])
+                self.problem.linear_constraints.add(names=["C17c_"],
+                    lin_expr=[cplex.SparsePair(list(self.z), [1.0])], senses=["G"], rhs=[lb])
+            if lowerb4 == 1 and mu >= 1:
+                print('Lower Bound 4 Active (no suppliers, mu=%d)' % mu)
+                for v in range(len(self.Nv)):
+                    zrow("C16b_%d" % self.Nv[v], self.w[v][self.s + self.d + v], pre['lb4'][v])
 
         def addFlowVars(self):
             # Create variables f(k,i, j)
@@ -1076,7 +1164,7 @@ def usage(filename1,runcode,capacitym):
         def solve_and_report(self, mode):
             global total
             # solve problem
-            self.problem.parameters.randomseed.set(10)
+            self.problem.parameters.randomseed.set(int(os.environ.get('CHRVRP_SEED') or 10))
             # Defaults for infeasible/no-solution status codes (103/106/108),
             # where the gap/bound queries below are skipped: outputs() (a
             # closure over these locals) would otherwise raise a NameError
@@ -1286,7 +1374,7 @@ def usage(filename1,runcode,capacitym):
 #usage(filename1,capacitym,runcode)
 
 def main():
-    global MODE, MODEL, zxlink, zflink
+    global MODE, MODEL, zxlink, zflink, NOSUP
     if len(sys.argv) != 4 or sys.argv[2].strip().lower() not in RUN_MODES:
         print(len(sys.argv))
         print("Check input")
@@ -1301,6 +1389,7 @@ def main():
         MODEL = RUN_MODES[MODE]["model"]
         zxlink = 1 if MODEL == "zx" else 0
         zflink = 1 if MODEL == "zf" else 0
+        NOSUP = RUN_MODES[MODE].get("nosup", False)
         usage(filename1=filename, runcode=RUN_MODES[MODE]["runcode"], capacitym=capacity)
 
 if __name__ == "__main__":

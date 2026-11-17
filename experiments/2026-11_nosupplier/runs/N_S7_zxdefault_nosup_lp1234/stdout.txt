@@ -1,0 +1,5 @@
+Lower Bound 1: Active (no suppliers)
+Lower Bound 2: Active (no suppliers)
+Lower Bound 3 active (no suppliers, mu=2, kappa=3)
+Lower Bound 4 Active (no suppliers, mu=2)
+### using compact formulation (zxdefault_nosup) ###
