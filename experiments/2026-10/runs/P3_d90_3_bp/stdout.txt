@@ -1,0 +1,1 @@
+instance_size_90_inst_3.tsp  status=timeout  obj=110.0100  lb=108.9202  root_lb=108.9202  time=3626.77s  nodes=196  cols=22285

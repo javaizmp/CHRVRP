@@ -1365,3 +1365,69 @@
 [2026-10-26 10:37] 60/60 P1_S20_zfdefault_lp1234
     -> status=1 obj= time= wall=5s other_cpu=10/10 
 [2026-10-26 10:37] runner finished
+[2026-11-03 18:52] 1/30 P3_d50_0_bp
+    -> status=optimal obj=112.5447509572308 time=47.22 wall=48s other_cpu=165.2/236 OTHER_LOAD
+[2026-11-03 18:53] 2/30 P3_d50_1_bp
+    -> status=optimal obj=107.70236037673868 time=36.94 wall=38s other_cpu=110.3/202 OTHER_LOAD
+[2026-11-03 18:53] 3/30 P3_d50_2_bp
+    -> status=optimal obj=108.89423851735643 time=109.99 wall=111s other_cpu=201.2/262 OTHER_LOAD
+[2026-11-03 18:55] 4/30 P3_d50_3_bp
+    -> status=optimal obj=103.74774754165301 time=20.95 wall=22s other_cpu=81.5/148 OTHER_LOAD
+[2026-11-03 18:55] 5/30 P3_d50_4_bp
+    -> status=optimal obj=124.86714412368164 time=44.86 wall=46s other_cpu=82.7/124 OTHER_LOAD
+[2026-11-03 18:56] 6/30 P3_d50_5_bp
+    -> status=optimal obj=107.8597359460742 time=604.84 wall=605s other_cpu=231.2/410 OTHER_LOAD
+[2026-11-03 19:06] 7/30 P3_d50_6_bp
+    -> status=optimal obj=120.21819330202032 time=67.85 wall=68s other_cpu=146.8/198 OTHER_LOAD
+[2026-11-03 19:07] 8/30 P3_d50_7_bp
+    -> status=optimal obj=109.39738377584642 time=362.09 wall=363s other_cpu=148.2/195 OTHER_LOAD
+[2026-11-03 19:14] 9/30 P3_d50_8_bp
+    -> status=optimal obj=110.51726650434627 time=3.62 wall=4s other_cpu=31/31 OTHER_LOAD
+[2026-11-03 19:14] 10/30 P3_d50_9_bp
+    -> status=optimal obj=114.49411060356537 time=907.33 wall=908s other_cpu=229.1/611 OTHER_LOAD
+[2026-11-03 19:29] 11/30 P3_d60_0_bp
+    -> status=optimal obj=109.85800101338819 time=1958.39 wall=1,959s other_cpu=179.8/598 OTHER_LOAD
+[2026-11-03 20:01] 12/30 P3_d60_1_bp
+    -> status=optimal obj=96.85025315391056 time=285.70 wall=286s other_cpu=178.7/324 OTHER_LOAD
+[2026-11-03 20:06] 13/30 P3_d60_2_bp
+    -> status=optimal obj=103.37683682075848 time=49.38 wall=50s other_cpu=176/307 OTHER_LOAD
+[2026-11-03 20:07] 14/30 P3_d60_3_bp
+    -> status=optimal obj=104.02593956360754 time=1377.82 wall=1,378s other_cpu=144.7/363 OTHER_LOAD
+[2026-11-03 20:30] 15/30 P3_d60_4_bp
+    -> status=timeout obj=117.74359356645543 time=3600.42 wall=3,601s other_cpu=153.4/358 OTHER_LOAD
+[2026-11-03 21:30] 16/30 P3_d60_5_bp
+    -> status=optimal obj=101.73253402142599 time=2820.44 wall=2,821s other_cpu=207.9/604 OTHER_LOAD
+[2026-11-03 22:17] 17/30 P3_d60_6_bp
+    -> status=optimal obj=109.67844409456315 time=15.96 wall=17s other_cpu=135/259 OTHER_LOAD
+[2026-11-03 22:17] 18/30 P3_d60_7_bp
+    -> status=optimal obj=105.10006858265048 time=327.07 wall=328s other_cpu=150.5/297 OTHER_LOAD
+[2026-11-03 22:23] 19/30 P3_d60_8_bp
+    -> status=optimal obj=102.39623561548532 time=309.89 wall=310s other_cpu=212.2/518 OTHER_LOAD
+[2026-11-03 22:28] 20/30 P3_d60_9_bp
+    -> status=optimal obj=108.52143777642567 time=308.48 wall=309s other_cpu=253/625 OTHER_LOAD
+[2026-11-03 22:33] 21/30 P3_d90_0_bp
+    -> status=timeout obj=115.77517387249371 time=3608.63 wall=3,609s other_cpu=168.3/636 OTHER_LOAD
+[2026-11-03 23:33] 22/30 P3_d90_1_bp
+    -> status= obj= time= wall=4,513s other_cpu=123.3/545 OTHER_LOAD KILLED NO_RESULT
+[2026-11-04 00:48] 23/30 P3_d90_2_bp
+    -> status=timeout obj=106.20290985052578 time=3608.89 wall=3,610s other_cpu=188.9/704 OTHER_LOAD
+[2026-11-04 01:49] 24/30 P3_d90_3_bp
+    -> status=timeout obj=110.00997816988199 time=3626.77 wall=3,627s other_cpu=128.9/613 OTHER_LOAD
+[2026-11-04 02:49] 25/30 P3_d90_4_bp
+    -> status= obj= time= wall=4,513s other_cpu=219.6/520 OTHER_LOAD KILLED NO_RESULT
+[2026-11-04 04:04] 26/30 P3_d90_5_bp
+    -> status=timeout obj=121.12903331845729 time=3740.39 wall=3,741s other_cpu=137.3/595 OTHER_LOAD
+[2026-11-04 05:07] 27/30 P3_d90_6_bp
+    -> status=timeout obj=131.57996081373742 time=3606.63 wall=3,607s other_cpu=170.3/622 OTHER_LOAD
+[2026-11-04 06:07] 28/30 P3_d90_7_bp
+    -> status=timeout obj=104.47102166351932 time=3600.13 wall=3,601s other_cpu=169.9/635 OTHER_LOAD
+[2026-11-04 07:07] 29/30 P3_d90_8_bp
+    -> status=timeout obj=110.14461007948458 time=3600.69 wall=3,601s other_cpu=250.1/638 OTHER_LOAD
+[2026-11-04 08:07] 30/30 P3_d90_9_bp
+    -> status=timeout obj=155.5742947643012 time=3823.12 wall=3,824s other_cpu=386/1034 OTHER_LOAD
+[2026-11-04 09:11] runner finished
+[2026-11-04 17:00] 1/2 P3_d90_1_bp
+    -> status=timeout obj=144.09850251356596 time=3601.33 wall=3,602s other_cpu=128.8/787 OTHER_LOAD
+[2026-11-04 18:00] 2/2 P3_d90_4_bp
+    -> status=timeout obj=174.5413363841315 time=3611.27 wall=3,612s other_cpu=225.9/614 OTHER_LOAD
+[2026-11-04 19:00] runner finished
