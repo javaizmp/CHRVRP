@@ -1,0 +1,75 @@
+Version identifier: 22.1.1.0 | 2022-11-27 | 9160aff4d
+CPXPARAM_Read_DataCheck                          1
+CPXPARAM_Threads                                 6
+CPXPARAM_RandomSeed                              10
+CPXPARAM_TimeLimit                               3600
+Parallel mode: deterministic, using up to 6 threads for concurrent optimization:
+ * Starting dual Simplex on 1 thread...
+ * Starting Barrier on 4 threads...
+ * Starting primal Simplex on 1 thread...
+Tried aggregator 1 time.
+LP Presolve eliminated 3929 rows and 4153 columns.
+Reduced LP has 5079 rows, 4218 columns, and 21666 nonzeros.
+Presolve time = 0.02 sec. (12.51 ticks)
+Initializing dual steep norms . . .
+
+Iteration log . . .
+Iteration:     1   Dual objective     =             0.000000
+Perturbation started.
+Iteration:   101   Dual objective     =             0.000000
+Iteration:   220   Dual objective     =             0.000008
+Iteration:   334   Dual objective     =             0.000015
+Iteration:   457   Dual objective     =             0.000026
+Iteration:   571   Dual objective     =             0.000058
+Iteration:   698   Dual objective     =             0.000603
+Iteration:   849   Dual objective     =            30.403538
+Iteration:  1016   Dual objective     =            30.403911
+Iteration:  1151   Dual objective     =            30.404092
+Iteration:  1273   Dual objective     =            30.404147
+Iteration:  1401   Dual objective     =            30.404174
+Iteration:  1524   Dual objective     =            30.404210
+Iteration:  1628   Dual objective     =            30.404239
+Iteration:  1751   Dual objective     =            30.404284
+Iteration:  1877   Dual objective     =            30.404318
+Iteration:  1990   Dual objective     =            30.404490
+Iteration:  2114   Dual objective     =            30.404530
+Iteration:  2224   Dual objective     =            30.404570
+Iteration:  2327   Dual objective     =            30.404591
+Iteration:  2436   Dual objective     =            30.404598
+Iteration:  2536   Dual objective     =            30.404603
+Iteration:  2632   Dual objective     =            30.404608
+Iteration:  2732   Dual objective     =            30.404630
+Iteration:  2829   Dual objective     =            30.404641
+Iteration:  2925   Dual objective     =            30.404644
+Iteration:  3022   Dual objective     =            30.404647
+Iteration:  3118   Dual objective     =            30.404651
+Iteration:  3209   Dual objective     =            30.404653
+Iteration:  3304   Dual objective     =            30.404654
+Iteration:  3396   Dual objective     =            30.404656
+Iteration:  3495   Dual objective     =            30.404661
+Iteration:  3595   Dual objective     =            30.404664
+Iteration:  3701   Dual objective     =            30.404670
+Iteration:  3798   Dual objective     =            30.404677
+Iteration:  3898   Dual objective     =            30.404681
+Iteration:  3999   Dual objective     =            30.404683
+Iteration:  4096   Dual objective     =            30.404688
+Iteration:  4187   Dual objective     =            30.404693
+Iteration:  4279   Dual objective     =            30.404698
+Iteration:  4369   Dual objective     =            30.404704
+Iteration:  4461   Dual objective     =            30.404708
+Iteration:  4549   Dual objective     =            30.404711
+Iteration:  4642   Dual objective     =            30.404715
+Iteration:  4734   Dual objective     =            30.404717
+Iteration:  4827   Dual objective     =            30.404721
+Iteration:  4922   Dual objective     =            30.404727
+Iteration:  5015   Dual objective     =            30.404730
+Iteration:  5110   Dual objective     =            30.404734
+Iteration:  5201   Dual objective     =            30.404747
+Iteration:  5301   Dual objective     =            30.404753
+Iteration:  5400   Dual objective     =            30.404763
+Iteration:  5499   Dual objective     =            30.404781
+Iteration:  5594   Dual objective     =            30.404786
+Removing perturbation.
+
+Barrier solved model.
+

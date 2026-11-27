@@ -1,0 +1,161 @@
+﻿[2026-11-27 19:40] 1/80 A_S1_azf_lp1
+    -> status=1 obj= time= wall=1s other_cpu=107/107 OTHER_LOAD
+[2026-11-27 19:40] 2/80 A_S1_azf_lp2
+    -> status=1 obj= time= wall=1s other_cpu=97/97 OTHER_LOAD
+[2026-11-27 19:40] 3/80 A_S1_azf_lp3
+    -> status=1 obj= time= wall=1s other_cpu=81/81 OTHER_LOAD
+[2026-11-27 19:40] 4/80 A_S1_azf_lp4
+    -> status=1 obj= time= wall=1s other_cpu=104/104 OTHER_LOAD
+[2026-11-27 19:40] 5/80 A_S2_azf_lp1
+    -> status=1 obj= time= wall=1s other_cpu=117/117 OTHER_LOAD
+[2026-11-27 19:40] 6/80 A_S2_azf_lp2
+    -> status=1 obj= time= wall=1s other_cpu=93/93 OTHER_LOAD
+[2026-11-27 19:40] 7/80 A_S2_azf_lp3
+    -> status=1 obj= time= wall=1s other_cpu=115/115 OTHER_LOAD
+[2026-11-27 19:40] 8/80 A_S2_azf_lp4
+    -> status=1 obj= time= wall=2s other_cpu=93/93 OTHER_LOAD
+[2026-11-27 19:40] 9/80 A_S3_azf_lp1
+    -> status=1 obj= time= wall=1s other_cpu=91/91 OTHER_LOAD
+[2026-11-27 19:40] 10/80 A_S3_azf_lp2
+    -> status=1 obj= time= wall=1s other_cpu=141/141 OTHER_LOAD
+[2026-11-27 19:40] 11/80 A_S3_azf_lp3
+    -> status=1 obj= time= wall=1s other_cpu=99/99 OTHER_LOAD
+[2026-11-27 19:40] 12/80 A_S3_azf_lp4
+    -> status=1 obj= time= wall=2s other_cpu=92/92 OTHER_LOAD
+[2026-11-27 19:40] 13/80 A_S4_azf_lp1
+    -> status=1 obj= time= wall=1s other_cpu=95/95 OTHER_LOAD
+[2026-11-27 19:40] 14/80 A_S4_azf_lp2
+    -> status=1 obj= time= wall=1s other_cpu=99/99 OTHER_LOAD
+[2026-11-27 19:40] 15/80 A_S4_azf_lp3
+    -> status=1 obj= time= wall=1s other_cpu=95/95 OTHER_LOAD
+[2026-11-27 19:40] 16/80 A_S4_azf_lp4
+    -> status=1 obj= time= wall=1s other_cpu=112/112 OTHER_LOAD
+[2026-11-27 19:40] 17/80 A_S5_azf_lp1
+    -> status=1 obj= time= wall=2s other_cpu=103/103 OTHER_LOAD
+[2026-11-27 19:40] 18/80 A_S5_azf_lp2
+    -> status=1 obj= time= wall=1s other_cpu=92/92 OTHER_LOAD
+[2026-11-27 19:40] 19/80 A_S5_azf_lp3
+    -> status=1 obj= time= wall=1s other_cpu=116/116 OTHER_LOAD
+[2026-11-27 19:41] 20/80 A_S5_azf_lp4
+    -> status=1 obj= time= wall=1s other_cpu=108/108 OTHER_LOAD
+[2026-11-27 19:41] 21/80 A_S6_azf_lp1
+    -> status=1 obj= time= wall=1s other_cpu=80/80 OTHER_LOAD
+[2026-11-27 19:41] 22/80 A_S6_azf_lp2
+    -> status=1 obj= time= wall=1s other_cpu=102/102 OTHER_LOAD
+[2026-11-27 19:41] 23/80 A_S6_azf_lp3
+    -> status=1 obj= time= wall=1s other_cpu=102/102 OTHER_LOAD
+[2026-11-27 19:41] 24/80 A_S6_azf_lp4
+    -> status=1 obj= time= wall=2s other_cpu=127/127 OTHER_LOAD
+[2026-11-27 19:41] 25/80 A_S7_azf_lp1
+    -> status=1 obj= time= wall=1s other_cpu=106/106 OTHER_LOAD
+[2026-11-27 19:41] 26/80 A_S7_azf_lp2
+    -> status=1 obj= time= wall=1s other_cpu=120/120 OTHER_LOAD
+[2026-11-27 19:41] 27/80 A_S7_azf_lp3
+    -> status=1 obj= time= wall=1s other_cpu=119/119 OTHER_LOAD
+[2026-11-27 19:41] 28/80 A_S7_azf_lp4
+    -> status=1 obj= time= wall=1s other_cpu=103/103 OTHER_LOAD
+[2026-11-27 19:41] 29/80 A_S8_azf_lp1
+    -> status=1 obj= time= wall=1s other_cpu=102/102 OTHER_LOAD
+[2026-11-27 19:41] 30/80 A_S8_azf_lp2
+    -> status=1 obj= time= wall=1s other_cpu=89/89 OTHER_LOAD
+[2026-11-27 19:41] 31/80 A_S8_azf_lp3
+    -> status=1 obj= time= wall=1s other_cpu=116/116 OTHER_LOAD
+[2026-11-27 19:41] 32/80 A_S8_azf_lp4
+    -> status=1 obj= time= wall=1s other_cpu=96/96 OTHER_LOAD
+[2026-11-27 19:41] 33/80 A_S9_azf_lp1
+    -> status=1 obj= time= wall=1s other_cpu=91/91 OTHER_LOAD
+[2026-11-27 19:41] 34/80 A_S9_azf_lp2
+    -> status=1 obj= time= wall=1s other_cpu=90/90 OTHER_LOAD
+[2026-11-27 19:41] 35/80 A_S9_azf_lp3
+    -> status=1 obj= time= wall=1s other_cpu=100/100 OTHER_LOAD
+[2026-11-27 19:41] 36/80 A_S9_azf_lp4
+    -> status=1 obj= time= wall=2s other_cpu=114/114 OTHER_LOAD
+[2026-11-27 19:41] 37/80 A_S10_azf_lp1
+    -> status=1 obj= time= wall=1s other_cpu=96/96 OTHER_LOAD
+[2026-11-27 19:41] 38/80 A_S10_azf_lp2
+    -> status=1 obj= time= wall=1s other_cpu=166/166 OTHER_LOAD
+[2026-11-27 19:41] 39/80 A_S10_azf_lp3
+    -> status=1 obj= time= wall=1s other_cpu=119/119 OTHER_LOAD
+[2026-11-27 19:41] 40/80 A_S10_azf_lp4
+    -> status=1 obj= time= wall=1s other_cpu=112/112 OTHER_LOAD
+[2026-11-27 19:41] 41/80 A_S11_azf_lp1
+    -> status=1 obj= time= wall=8s other_cpu=72/72 OTHER_LOAD
+[2026-11-27 19:41] 42/80 A_S11_azf_lp2
+    -> status=1 obj= time= wall=4s other_cpu=164/164 OTHER_LOAD
+[2026-11-27 19:41] 43/80 A_S11_azf_lp3
+    -> status=1 obj= time= wall=5s other_cpu=94/94 OTHER_LOAD
+[2026-11-27 19:41] 44/80 A_S11_azf_lp4
+    -> status=1 obj= time= wall=18s other_cpu=253.5/408 OTHER_LOAD
+[2026-11-27 19:42] 45/80 A_S12_azf_lp1
+    -> status=1 obj= time= wall=8s other_cpu=107/107 OTHER_LOAD
+[2026-11-27 19:42] 46/80 A_S12_azf_lp2
+    -> status=1 obj= time= wall=5s other_cpu=112/112 OTHER_LOAD
+[2026-11-27 19:42] 47/80 A_S12_azf_lp3
+    -> status=1 obj= time= wall=5s other_cpu=136/136 OTHER_LOAD
+[2026-11-27 19:42] 48/80 A_S12_azf_lp4
+    -> status=1 obj= time= wall=10s other_cpu=98/98 OTHER_LOAD
+[2026-11-27 19:42] 49/80 A_S13_azf_lp1
+    -> status=1 obj= time= wall=8s other_cpu=123/123 OTHER_LOAD
+[2026-11-27 19:42] 50/80 A_S13_azf_lp2
+    -> status=1 obj= time= wall=4s other_cpu=119/119 OTHER_LOAD
+[2026-11-27 19:42] 51/80 A_S13_azf_lp3
+    -> status=1 obj= time= wall=5s other_cpu=121/121 OTHER_LOAD
+[2026-11-27 19:42] 52/80 A_S13_azf_lp4
+    -> status=1 obj= time= wall=22s other_cpu=243.5/391 OTHER_LOAD
+[2026-11-27 19:43] 53/80 A_S14_azf_lp1
+    -> status=1 obj= time= wall=8s other_cpu=94/94 OTHER_LOAD
+[2026-11-27 19:43] 54/80 A_S14_azf_lp2
+    -> status=1 obj= time= wall=3s other_cpu=120/120 OTHER_LOAD
+[2026-11-27 19:43] 55/80 A_S14_azf_lp3
+    -> status=1 obj= time= wall=3s other_cpu=103/103 OTHER_LOAD
+[2026-11-27 19:43] 56/80 A_S14_azf_lp4
+    -> status=1 obj= time= wall=16s other_cpu=260/420 OTHER_LOAD
+[2026-11-27 19:43] 57/80 A_S15_azf_lp1
+    -> status=1 obj= time= wall=7s other_cpu=118/118 OTHER_LOAD
+[2026-11-27 19:43] 58/80 A_S15_azf_lp2
+    -> status=1 obj= time= wall=5s other_cpu=112/112 OTHER_LOAD
+[2026-11-27 19:44] 59/80 A_S15_azf_lp3
+    -> status=1 obj= time= wall=5s other_cpu=107/107 OTHER_LOAD
+[2026-11-27 19:44] 60/80 A_S15_azf_lp4
+    -> status=1 obj= time= wall=10s other_cpu=103/103 OTHER_LOAD
+[2026-11-27 19:44] 61/80 A_S16_azf_lp1
+    -> status=1 obj= time= wall=7s other_cpu=87/87 OTHER_LOAD
+[2026-11-27 19:44] 62/80 A_S16_azf_lp2
+    -> status=1 obj= time= wall=4s other_cpu=111/111 OTHER_LOAD
+[2026-11-27 19:44] 63/80 A_S16_azf_lp3
+    -> status=1 obj= time= wall=5s other_cpu=107/107 OTHER_LOAD
+[2026-11-27 19:44] 64/80 A_S16_azf_lp4
+    -> status=1 obj= time= wall=21s other_cpu=268.5/462 OTHER_LOAD
+[2026-11-27 19:44] 65/80 A_S17_azf_lp1
+    -> status=1 obj= time= wall=7s other_cpu=86/86 OTHER_LOAD
+[2026-11-27 19:45] 66/80 A_S17_azf_lp2
+    -> status=1 obj= time= wall=4s other_cpu=87/87 OTHER_LOAD
+[2026-11-27 19:45] 67/80 A_S17_azf_lp3
+    -> status=1 obj= time= wall=4s other_cpu=115/115 OTHER_LOAD
+[2026-11-27 19:45] 68/80 A_S17_azf_lp4
+    -> status=1 obj= time= wall=15s other_cpu=101/101 OTHER_LOAD
+[2026-11-27 19:45] 69/80 A_S18_azf_lp1
+    -> status=1 obj= time= wall=7s other_cpu=105/105 OTHER_LOAD
+[2026-11-27 19:45] 70/80 A_S18_azf_lp2
+    -> status=1 obj= time= wall=5s other_cpu=97/97 OTHER_LOAD
+[2026-11-27 19:45] 71/80 A_S18_azf_lp3
+    -> status=1 obj= time= wall=4s other_cpu=138/138 OTHER_LOAD
+[2026-11-27 19:45] 72/80 A_S18_azf_lp4
+    -> status=1 obj= time= wall=9s other_cpu=201/201 OTHER_LOAD
+[2026-11-27 19:45] 73/80 A_S19_azf_lp1
+    -> status=1 obj= time= wall=6s other_cpu=104/104 OTHER_LOAD
+[2026-11-27 19:46] 74/80 A_S19_azf_lp2
+    -> status=1 obj= time= wall=5s other_cpu=97/97 OTHER_LOAD
+[2026-11-27 19:46] 75/80 A_S19_azf_lp3
+    -> status=1 obj= time= wall=4s other_cpu=89/89 OTHER_LOAD
+[2026-11-27 19:46] 76/80 A_S19_azf_lp4
+    -> status=1 obj= time= wall=10s other_cpu=103/103 OTHER_LOAD
+[2026-11-27 19:46] 77/80 A_S20_azf_lp1
+    -> status=1 obj= time= wall=6s other_cpu=98/98 OTHER_LOAD
+[2026-11-27 19:46] 78/80 A_S20_azf_lp2
+    -> status=1 obj= time= wall=3s other_cpu=106/106 OTHER_LOAD
+[2026-11-27 19:46] 79/80 A_S20_azf_lp3
+    -> status=1 obj= time= wall=4s other_cpu=116/116 OTHER_LOAD
+[2026-11-27 19:46] 80/80 A_S20_azf_lp4
+    -> status=1 obj= time= wall=20s other_cpu=261.5/404 OTHER_LOAD
+[2026-11-27 19:46] runner finished

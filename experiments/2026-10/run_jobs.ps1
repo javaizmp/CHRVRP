@@ -58,6 +58,7 @@ foreach ($j in $jobs) {
     switch -Wildcard ($j.method) {
         'bp'      { $args_ = @("`"$src\bp_chrvrp.py`"", $file, $j.Q, '--threads', $THREADS, '--timelimit', $TIMELIMIT, '--quiet') }
         'azf'     { $args_ = @("`"$src\expt_agg.py`"", $file, 0, $j.Q) }
+        'azftbend' { $args_ = @("`"$src\expt_agg.py`"", $file, 2, $j.Q) }    # A_z-f: cut-set inequalities + tailored Benders
         'zftbend*' { $args_ = @("`"$src\expt1_fast.py`"", $file, 'zftbend', $j.Q) }
         default   { $args_ = @("`"$src\expt1_fast.py`"", $file, $j.method, $j.Q) }
     }
@@ -95,7 +96,7 @@ foreach ($j in $jobs) {
             $r.gap = [math]::Round(($b.obj - $b.lb) / $b.obj, 6); $r.nodes = $b.nodes; $r.lp = $b.root_lb
         }
     } else {
-        $rs = if ($j.method -eq 'azf') { Read-Lines "$dir\agg$base.rs" } else { Read-Lines "$dir\${file}rs" }
+        $rs = if ($j.method -like 'azf*') { Read-Lines "$dir\agg$base.rs" } else { Read-Lines "$dir\${file}rs" }
         if ($rs) { $r.obj = $rs[1]; $r.status = $rs[2]; $r.time = $rs[3]; $r.gap = $rs[4]; $r.bound = $rs[5]; if ($rs.Count -gt 6) { $r.nodes = $rs[6] } }
     }
     $mean = if ($samples.Count) { ($samples | Measure-Object -Average).Average } else { 0 }

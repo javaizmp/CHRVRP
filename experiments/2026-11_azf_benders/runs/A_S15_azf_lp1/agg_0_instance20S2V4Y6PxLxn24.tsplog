@@ -1,0 +1,78 @@
+Version identifier: 22.1.1.0 | 2022-11-27 | 9160aff4d
+CPXPARAM_Read_DataCheck                          1
+CPXPARAM_Threads                                 6
+CPXPARAM_RandomSeed                              10
+CPXPARAM_TimeLimit                               3600
+Parallel mode: deterministic, using up to 6 threads for concurrent optimization:
+ * Starting dual Simplex on 1 thread...
+ * Starting Barrier on 4 threads...
+ * Starting primal Simplex on 1 thread...
+Tried aggregator 1 time.
+LP Presolve eliminated 21281 rows and 22532 columns.
+Reduced LP has 41817 rows, 37737 columns, and 192462 nonzeros.
+Presolve time = 0.11 sec. (100.60 ticks)
+
+Iteration log . . .
+Iteration:     1   Dual objective     =             0.000000
+Perturbation started.
+Iteration:   101   Dual objective     =             0.000000
+Iteration:   530   Dual objective     =             0.000018
+Iteration:   943   Dual objective     =             0.000022
+Iteration:  1381   Dual objective     =             0.000027
+Iteration:  1740   Dual objective     =             0.000031
+Iteration:  2085   Dual objective     =             0.000034
+Iteration:  2419   Dual objective     =             0.000037
+Iteration:  2751   Dual objective     =             0.000040
+Iteration:  3107   Dual objective     =             0.000044
+Iteration:  3472   Dual objective     =             0.000050
+Iteration:  3759   Dual objective     =             0.000054
+Iteration:  4118   Dual objective     =             0.000058
+Iteration:  4429   Dual objective     =             0.000061
+Iteration:  4743   Dual objective     =             0.000066
+Iteration:  5047   Dual objective     =             0.000070
+Iteration:  5350   Dual objective     =             0.000076
+Iteration:  5641   Dual objective     =             0.000080
+Iteration:  5924   Dual objective     =             0.000086
+Iteration:  6275   Dual objective     =             0.000098
+Iteration:  6640   Dual objective     =             0.000147
+Iteration:  7070   Dual objective     =             0.000832
+Iteration:  7483   Dual objective     =             0.000896
+Iteration:  7972   Dual objective     =             0.001245
+Iteration:  8432   Dual objective     =             0.002443
+Iteration:  8963   Dual objective     =             5.249678
+Iteration:  9426   Dual objective     =             6.549300
+Iteration:  9878   Dual objective     =             7.676147
+Iteration: 10275   Dual objective     =            13.626371
+Iteration: 10740   Dual objective     =            15.148291
+Iteration: 11223   Dual objective     =            16.421603
+Iteration: 11630   Dual objective     =            16.921565
+Iteration: 12068   Dual objective     =            16.921584
+Iteration: 12480   Dual objective     =            16.921593
+Iteration: 12849   Dual objective     =            16.921598
+Iteration: 13161   Dual objective     =            16.921601
+Iteration: 13488   Dual objective     =            16.921604
+Iteration: 13803   Dual objective     =            16.921607
+Iteration: 14147   Dual objective     =            16.921610
+Iteration: 14458   Dual objective     =            16.921612
+Iteration: 14787   Dual objective     =            16.921614
+Iteration: 15080   Dual objective     =            16.921615
+Iteration: 15378   Dual objective     =            16.921617
+Iteration: 15665   Dual objective     =            16.921618
+Iteration: 15956   Dual objective     =            16.921620
+Iteration: 16241   Dual objective     =            16.921621
+Iteration: 16438   Dual objective     =            16.921622
+Iteration: 16636   Dual objective     =            16.921624
+Iteration: 16831   Dual objective     =            16.921625
+Iteration: 17029   Dual objective     =            16.921626
+Iteration: 17213   Dual objective     =            16.921628
+Iteration: 17408   Dual objective     =            16.921629
+Iteration: 17586   Dual objective     =            16.921631
+Iteration: 17773   Dual objective     =            16.921633
+Iteration: 17955   Dual objective     =            16.921634
+Iteration: 18142   Dual objective     =            16.921635
+Iteration: 18321   Dual objective     =            16.921637
+Iteration: 18512   Dual objective     =            16.921638
+Removing perturbation.
+
+Primal simplex solved model.
+

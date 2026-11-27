@@ -1,0 +1,172 @@
+Version identifier: 22.1.1.0 | 2022-11-27 | 9160aff4d
+CPXPARAM_Read_DataCheck                          1
+CPXPARAM_Threads                                 6
+CPXPARAM_RandomSeed                              10
+CPXPARAM_TimeLimit                               3600
+Parallel mode: deterministic, using up to 6 threads for concurrent optimization:
+ * Starting dual Simplex on 1 thread...
+ * Starting Barrier on 4 threads...
+ * Starting primal Simplex on 1 thread...
+Tried aggregator 1 time.
+LP Presolve eliminated 21281 rows and 22532 columns.
+Reduced LP has 41741 rows, 37737 columns, and 192154 nonzeros.
+Presolve time = 0.11 sec. (100.45 ticks)
+
+Iteration log . . .
+Iteration:     1   Dual objective     =             0.000000
+Perturbation started.
+Iteration:   101   Dual objective     =             0.000000
+Iteration:   567   Dual objective     =             0.000017
+Iteration:   981   Dual objective     =             0.000022
+Iteration:  1364   Dual objective     =             0.000024
+Iteration:  1702   Dual objective     =             0.000026
+Iteration:  2068   Dual objective     =             0.000029
+Iteration:  2473   Dual objective     =             0.000032
+Iteration:  2853   Dual objective     =             0.000070
+Iteration:  3300   Dual objective     =             8.022366
+Iteration:  3668   Dual objective     =             8.022370
+Iteration:  4045   Dual objective     =             8.022374
+Iteration:  4405   Dual objective     =             9.577947
+Iteration:  4709   Dual objective     =             9.577952
+Iteration:  5064   Dual objective     =            10.021472
+Iteration:  5385   Dual objective     =            10.021476
+Iteration:  5699   Dual objective     =            10.021478
+Iteration:  5999   Dual objective     =            10.021480
+Iteration:  6311   Dual objective     =            10.199913
+Iteration:  6627   Dual objective     =            10.199916
+Iteration:  6938   Dual objective     =            10.199919
+Iteration:  7254   Dual objective     =            10.199923
+Iteration:  7615   Dual objective     =            10.199932
+Iteration:  7963   Dual objective     =            10.199949
+Iteration:  8353   Dual objective     =            10.199984
+Iteration:  8787   Dual objective     =            10.200147
+Iteration:  9271   Dual objective     =            10.200493
+Iteration:  9754   Dual objective     =            10.200901
+Iteration: 10196   Dual objective     =            10.201075
+Iteration: 10581   Dual objective     =            10.543359
+Iteration: 11017   Dual objective     =            10.558513
+Iteration: 11446   Dual objective     =            10.585006
+Iteration: 11841   Dual objective     =            11.021320
+Iteration: 12238   Dual objective     =            11.026381
+Iteration: 12623   Dual objective     =            11.026616
+Iteration: 13022   Dual objective     =            11.241986
+Iteration: 13382   Dual objective     =            12.071792
+Iteration: 13771   Dual objective     =            12.071796
+Iteration: 14147   Dual objective     =            12.071800
+Iteration: 14504   Dual objective     =            12.076523
+Iteration: 14736   Dual objective     =            12.076526
+Iteration: 14956   Dual objective     =            12.076528
+Iteration: 15182   Dual objective     =            12.081162
+Iteration: 15393   Dual objective     =            12.081164
+Iteration: 15593   Dual objective     =            12.081165
+Iteration: 15793   Dual objective     =            12.088899
+Iteration: 16003   Dual objective     =            12.105418
+Iteration: 16199   Dual objective     =            12.105420
+Iteration: 16423   Dual objective     =            12.132482
+Iteration: 16645   Dual objective     =            12.198681
+Iteration: 16843   Dual objective     =            12.198683
+Iteration: 17052   Dual objective     =            12.198688
+Iteration: 17264   Dual objective     =            12.198696
+Iteration: 17477   Dual objective     =            12.198715
+Iteration: 17700   Dual objective     =            12.198721
+Iteration: 17913   Dual objective     =            12.198734
+Iteration: 18150   Dual objective     =            12.198786
+Iteration: 18372   Dual objective     =            12.198800
+Iteration: 18592   Dual objective     =            12.198817
+Iteration: 18820   Dual objective     =            12.198844
+Iteration: 19044   Dual objective     =            12.198869
+Iteration: 19286   Dual objective     =            12.198926
+Iteration: 19528   Dual objective     =            12.198974
+Iteration: 19746   Dual objective     =            12.199001
+Iteration: 19950   Dual objective     =            12.199023
+Elapsed time = 7.77 sec. (10000.03 ticks, 20005 iterations)
+Iteration: 20167   Dual objective     =            12.199039
+Iteration: 20383   Dual objective     =            12.199059
+Iteration: 20608   Dual objective     =            12.199084
+Iteration: 20813   Dual objective     =            12.199108
+Iteration: 21037   Dual objective     =            12.199137
+Iteration: 21264   Dual objective     =            12.199172
+Iteration: 21500   Dual objective     =            12.199219
+Iteration: 21722   Dual objective     =            12.199273
+Iteration: 21949   Dual objective     =            12.199322
+Iteration: 22175   Dual objective     =            12.199369
+Iteration: 22416   Dual objective     =            12.199453
+Iteration: 22637   Dual objective     =            12.199510
+Iteration: 22894   Dual objective     =            12.199879
+Iteration: 23127   Dual objective     =            12.200148
+Iteration: 23369   Dual objective     =            12.200239
+Iteration: 23608   Dual objective     =            12.200338
+Iteration: 23831   Dual objective     =            12.200396
+Iteration: 24074   Dual objective     =            12.200493
+Iteration: 24315   Dual objective     =            12.200602
+Iteration: 24551   Dual objective     =            12.200769
+Iteration: 24800   Dual objective     =            12.201103
+Iteration: 25040   Dual objective     =            12.201402
+Iteration: 25285   Dual objective     =            12.201680
+Iteration: 25526   Dual objective     =            12.201996
+Iteration: 25754   Dual objective     =            12.202393
+Iteration: 26007   Dual objective     =            12.202794
+Iteration: 26243   Dual objective     =            12.203173
+Iteration: 26465   Dual objective     =            12.203521
+Iteration: 26711   Dual objective     =            12.203670
+Iteration: 26948   Dual objective     =            12.203906
+Iteration: 27219   Dual objective     =            12.204246
+Iteration: 27478   Dual objective     =            12.204575
+Iteration: 27713   Dual objective     =            12.204907
+Iteration: 27958   Dual objective     =            12.205141
+Iteration: 28209   Dual objective     =            12.205504
+Iteration: 28477   Dual objective     =            12.206279
+Iteration: 28740   Dual objective     =            12.207168
+Iteration: 28978   Dual objective     =            12.208022
+Iteration: 29238   Dual objective     =            12.208898
+Iteration: 29498   Dual objective     =            12.209885
+Iteration: 29767   Dual objective     =            12.210745
+Iteration: 30020   Dual objective     =            12.211675
+Iteration: 30268   Dual objective     =            12.212810
+Elapsed time = 14.31 sec. (20000.16 ticks, 30351 iterations)
+Iteration: 30506   Dual objective     =            12.214007
+Iteration: 30744   Dual objective     =            12.214952
+Iteration: 30984   Dual objective     =            12.216048
+Iteration: 31218   Dual objective     =            12.216920
+Iteration: 31492   Dual objective     =            12.218147
+Iteration: 31755   Dual objective     =            12.219802
+Iteration: 32013   Dual objective     =            12.221484
+Iteration: 32267   Dual objective     =            12.222991
+Iteration: 32517   Dual objective     =            12.223840
+Iteration: 32781   Dual objective     =            12.224832
+Iteration: 33018   Dual objective     =            12.225727
+Iteration: 33262   Dual objective     =            12.226436
+Iteration: 33501   Dual objective     =            12.228176
+Iteration: 33746   Dual objective     =            12.229657
+Iteration: 33998   Dual objective     =            12.231001
+Iteration: 34249   Dual objective     =            12.232654
+Iteration: 34486   Dual objective     =            12.234170
+Iteration: 34729   Dual objective     =            12.235461
+Iteration: 34971   Dual objective     =            12.237146
+Iteration: 35208   Dual objective     =            12.238132
+Iteration: 35444   Dual objective     =            12.239379
+Iteration: 35692   Dual objective     =            12.241103
+Iteration: 35934   Dual objective     =            12.242322
+Iteration: 36177   Dual objective     =            12.243267
+Iteration: 36421   Dual objective     =            12.244359
+Iteration: 36649   Dual objective     =            12.245664
+Iteration: 36883   Dual objective     =            12.246546
+Iteration: 37131   Dual objective     =            12.247958
+Iteration: 37382   Dual objective     =            12.249019
+Iteration: 37627   Dual objective     =            12.250410
+Iteration: 37876   Dual objective     =            12.252385
+Iteration: 38123   Dual objective     =            12.253906
+Iteration: 38395   Dual objective     =            12.254979
+Iteration: 38654   Dual objective     =            12.256251
+Iteration: 38909   Dual objective     =            12.257199
+Iteration: 39164   Dual objective     =            12.258393
+Iteration: 39423   Dual objective     =            12.269214
+Iteration: 39677   Dual objective     =            12.274063
+Iteration: 39954   Dual objective     =            12.276921
+Iteration: 40214   Dual objective     =            12.280380
+Elapsed time = 19.55 sec. (30001.11 ticks, 40242 iterations)
+Iteration: 40463   Dual objective     =            12.287942
+Removing perturbation.
+
+Barrier solved model.
+

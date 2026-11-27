@@ -1,0 +1,42 @@
+Version identifier: 22.1.1.0 | 2022-11-27 | 9160aff4d
+CPXPARAM_Read_DataCheck                          1
+CPXPARAM_Threads                                 6
+CPXPARAM_RandomSeed                              10
+CPXPARAM_TimeLimit                               3600
+Parallel mode: deterministic, using up to 6 threads for concurrent optimization:
+ * Starting dual Simplex on 1 thread...
+ * Starting Barrier on 4 threads...
+ * Starting primal Simplex on 1 thread...
+Tried aggregator 1 time.
+LP Presolve eliminated 21282 rows and 22532 columns.
+Reduced LP has 41737 rows, 37737 columns, and 192142 nonzeros.
+Presolve time = 0.11 sec. (100.51 ticks)
+
+Iteration log . . .
+Iteration:     1   Dual objective     =            78.372760
+Perturbation started.
+Iteration:   101   Dual objective     =            78.372760
+Iteration:   525   Dual objective     =            78.372774
+Iteration:   917   Dual objective     =            78.372776
+Iteration:  1265   Dual objective     =            78.372778
+Iteration:  1596   Dual objective     =            78.372780
+Iteration:  1892   Dual objective     =            78.372781
+Iteration:  2157   Dual objective     =            78.372782
+Iteration:  2461   Dual objective     =            78.372783
+Iteration:  2765   Dual objective     =            78.372784
+Iteration:  3053   Dual objective     =            78.372784
+Iteration:  3330   Dual objective     =            78.372785
+Iteration:  3605   Dual objective     =            78.372786
+Iteration:  3894   Dual objective     =            78.372786
+Iteration:  4165   Dual objective     =            78.372787
+Iteration:  4386   Dual objective     =            78.372788
+Iteration:  4581   Dual objective     =            78.372789
+Iteration:  4781   Dual objective     =            78.372790
+Iteration:  4980   Dual objective     =            78.372791
+Iteration:  5165   Dual objective     =            78.372792
+Iteration:  5360   Dual objective     =            78.372793
+Iteration:  5545   Dual objective     =            78.372794
+Removing perturbation.
+
+Primal simplex solved model.
+
