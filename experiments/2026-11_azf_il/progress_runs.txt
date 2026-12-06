@@ -1,0 +1,44 @@
+﻿[2026-11-28 21:35] 1/9 A_S1_azfil
+    -> status=102 obj=117.89 time=18.2 wall=19s other_cpu=417/722 OTHER_LOAD
+[2026-11-28 21:35] 2/9 A_S2_azfil
+    -> status=102 obj=120.42 time=53.52 wall=54s other_cpu=546.8/707 OTHER_LOAD
+[2026-11-28 21:36] 3/9 A_S3_azfil
+    -> status=102 obj=124.78 time=39.41 wall=40s other_cpu=505.3/708 OTHER_LOAD
+[2026-11-28 21:37] 4/9 A_S4_azfil
+    -> status=102 obj=118.17 time=27.0 wall=27s other_cpu=386.5/665 OTHER_LOAD
+[2026-11-28 21:37] 5/9 A_S5_azfil
+    -> status=102 obj=119.72 time=47.06 wall=47s other_cpu=519.8/708 OTHER_LOAD
+[2026-11-28 21:38] 6/9 A_S6_azfil
+    -> status=102 obj=112.44 time=24.0 wall=24s other_cpu=400.5/695 OTHER_LOAD
+[2026-11-28 21:39] 7/9 A_S7_azfil
+    -> status=102 obj=119.89 time=32.12 wall=33s other_cpu=478/668 OTHER_LOAD
+[2026-11-28 21:39] 8/9 A_S8_azfil
+    -> status=102 obj=118.98 time=30.49 wall=31s other_cpu=528.3/785 OTHER_LOAD
+[2026-11-28 21:40] 9/9 A_S9_azfil
+    -> status=102 obj=116.1 time=16.5 wall=17s other_cpu=391/686 OTHER_LOAD
+[2026-11-28 21:40] runner finished
+[2026-11-28 21:40] 1/ A_S10_azfil
+    -> status=102 obj=109.16 time=17.49 wall=18s other_cpu=398/696 OTHER_LOAD
+[2026-11-28 21:40] runner finished
+[2026-11-28 21:40] 2/10 A_S11_azfil
+    -> status=107 obj=196.0 time=3600.09 wall=3,601s other_cpu=685.5/844 OTHER_LOAD
+[2026-11-28 22:40] 3/10 A_S12_azfil
+    -> status=107 obj=222.77 time=3600.67 wall=3,617s other_cpu=660.4/855 OTHER_LOAD
+[2026-11-28 23:41] 4/10 A_S13_azfil
+    -> status=107 obj=223.16 time=3601.95 wall=3,631s other_cpu=664.5/905 OTHER_LOAD
+[2026-11-29 00:41] 5/10 A_S14_azfil
+    -> status=107 obj=246.09 time=3600.31 wall=3,603s other_cpu=676.3/864 OTHER_LOAD
+[2026-11-29 01:41] 6/10 A_S15_azfil
+    -> status=107 obj=198.82 time=3600.45 wall=3,602s other_cpu=675.2/802 OTHER_LOAD
+[2026-11-29 02:41] 7/10 A_S16_azfil
+    -> status=107 obj=166.23 time=3600.66 wall=3,613s other_cpu=671.4/896 OTHER_LOAD
+[2026-11-29 03:42] 8/10 A_S17_azfil
+    -> status=107 obj=208.35 time=3600.55 wall=3,604s other_cpu=679.2/999 OTHER_LOAD
+[2026-11-29 04:42] 9/10 A_S18_azfil
+    -> status=107 obj=213.41 time=3601.17 wall=3,614s other_cpu=680.4/804 OTHER_LOAD
+[2026-11-29 05:42] 10/10 A_S19_azfil
+    -> status=107 obj=234.33 time=3600.55 wall=3,603s other_cpu=663.9/1083 OTHER_LOAD
+[2026-11-29 06:42] runner finished
+[2026-11-29 06:42] 1/ A_S20_azfil
+    -> status=107 obj=195.62 time=3601.94 wall=3,679s other_cpu=611.8/835 OTHER_LOAD
+[2026-11-29 07:43] runner finished

@@ -9,9 +9,9 @@ Changes from the original:
   * node count added to the .rs file
   * build-time only: instance read once, no milpnoindex.lp dump, flow
     variables/constraints added in bulk (identical model)
-  * mode 2 rewritten (2026-11): cut-set inequalities + tailored Benders
-    optimality cuts for A_z-f, as in the paper (Section 5.3, Appendix A)
-Usage: python expt_agg.py <instance.tsp> <mode 0|1|2> <capacity>
+  * the branch-and-cut for A_z-f (cut-set inequalities + tailored Benders cuts) is
+    src/chrvrp_azf.py, run through src/azf_il.py; this file has no mode 2
+Usage: python expt_agg.py <instance.tsp> <mode 0|1> <capacity>
 """
 import os
 import cplex
@@ -52,134 +52,8 @@ lowerb2 = int('2' in _lbs)
 lowerb3 = int('3' in _lbs)
 lowerb4 = int('4' in _lbs)
 
-EPS = 1e-6
-fcuts = 0
-ocuts = 0
-calls = 0
-# The class LazyConsCallback
-# allows to add lazy constraints.
 
 def usage(filename1,runcode,capacitym):
-    class AggBendersCallback(LazyConstraintCallback):
-        """Branch-and-cut for A_z-f (paper, Section 5.3 and Appendix A).
-
-        Called at every integer solution (x, w, z) of the relaxed master problem,
-        which has no flow variables. A0 is the set of arcs that do not enter a depot.
-          1. Cut-set inequalities (eq:cutsetagg): for every vehicle k and node
-             m in N_sd with w^k_m = 1 that cannot be reached from k_d through the
-             selected arcs of A0, take S = the component of m among the unreachable
-             nodes of N_sd and add
-                 sum_{s in S cap Ns} x_{k_d s} + sum_{(i,j) in A0: i in N_sd minus S, j in S} x_ij >= w^k_m.
-          2. Only if no cut-set inequality is violated, tailored Benders optimality
-             cuts (cuts1, Prop. coeff): for every vehicle k, with m its demand node of
-             largest arrival time L = d(m) in (N, A(x)), if L > z add
-                 z >= alpha_m w^k_m - sum_{(i,j) in A0} beta_ij x_ij,
-             alpha_i = min(d(i), L - t_G(i, m)), beta_ij = max(0, alpha_j - alpha_i - t_ij).
-        The attributes are set in solve_and_report().
-        """
-
-        def __call__(self):
-            global fcuts, ocuts, calltime, calls
-            c0 = time.time()
-            calls += 1
-            nsd, deps, arcs, xidx = self.nsd, self.deps, self.arcs, self.xidx
-            xval = self.get_values(xidx)
-            wval = [self.get_values(row) for row in self.wrows]   # wval[k][i], i in N_sd
-            zbar = self.get_values(self.z[0])
-            out = {}
-            for (i, j), val in zip(arcs, xval):
-                if val > 0.5:
-                    out.setdefault(i, []).append(j)
-
-            # 1. cut-set inequalities
-            added = 0
-            for k, dep in enumerate(deps):
-                need = [m for m in range(nsd) if wval[k][m] > 0.5]
-                if not need:
-                    continue
-                seen = {dep}
-                stack = [dep]
-                while stack:
-                    i = stack.pop()
-                    for j in out.get(i, ()):
-                        if j not in seen:
-                            seen.add(j)
-                            stack.append(j)
-                lost = [m for m in need if m not in seen]
-                if not lost:
-                    continue
-                # components of the unreachable part of N_sd (selected arcs, undirected)
-                unreach = set(range(nsd)) - seen
-                adj = {i: [] for i in unreach}
-                for i in unreach:
-                    for j in out.get(i, ()):
-                        if j in unreach:
-                            adj[i].append(j)
-                            adj[j].append(i)
-                comp = {}
-                for m in lost:
-                    if m in comp:
-                        continue
-                    c = {m}
-                    stack = [m]
-                    while stack:
-                        i = stack.pop()
-                        for j in adj[i]:
-                            if j not in c:
-                                c.add(j)
-                                stack.append(j)
-                    for i in c:
-                        comp[i] = c
-                for m in lost:
-                    S = comp[m]
-                    ind = [xidx[a] for a, (i, j) in enumerate(arcs)
-                           if j in S and i not in S and (i < nsd or i == dep)]
-                    self.add(constraint=cplex.SparsePair(ind=ind + [self.wrows[k][m]],
-                                                         val=[1.0] * len(ind) + [-1.0]),
-                             sense="G", rhs=0.0)
-                    added += 1
-            fcuts += added
-            if added:
-                calltime += time.time() - c0
-                return
-
-            # 2. tailored Benders optimality cuts
-            dist, tG = self.dist, self.tG
-            for k, dep in enumerate(deps):
-                dems = [m for m in self.demand if wval[k][m] > 0.5]
-                if not dems:
-                    continue
-                d = {dep: 0.0}
-                heap = [(0.0, dep)]
-                while heap:
-                    di, i = heapq.heappop(heap)
-                    if di > d[i]:
-                        continue
-                    for j in out.get(i, ()):
-                        nd = di + dist[i][j]
-                        if nd < d.get(j, float('inf')):
-                            d[j] = nd
-                            heapq.heappush(heap, (nd, j))
-                m = max(dems, key=lambda j: d[j])
-                L = d[m]
-                if L <= zbar + EPS:
-                    continue
-                alpha = [min(d.get(i, float('inf')), L - tG[i][m]) for i in range(self.n)]
-                ind, val, slack = [], [], 0.0
-                for a, (i, j) in enumerate(arcs):
-                    b = alpha[j] - alpha[i] - dist[i][j]
-                    if b > 1e-9:
-                        ind.append(xidx[a])
-                        val.append(-b)
-                        slack += b * (xval[a] > 0.5)
-                if slack > 1e-6:      # Prop. coeff: beta = 0 on the selected arcs
-                    print('WARNING: beta > 0 on a selected arc (sum %.6g), vehicle %d' % (slack, k))
-                self.add(constraint=cplex.SparsePair(ind=ind + [self.wrows[k][m], self.z[0]],
-                                                     val=val + [alpha[m], -1.0]),
-                         sense="L", rhs=0.0)
-                ocuts += 1
-            calltime += time.time() - c0
-
     def draw(G):
         pos = nx.spring_layout(G)
         print(G.nodes)
@@ -911,9 +785,7 @@ def usage(filename1,runcode,capacitym):
             self.problem.objective.set_sense(self.problem.objective.sense.minimize)
             self.addDesignVars()
             """ mode = 0 : Compact formulation, flow variables added
-                mode = 1 : Automatic benders, flow variables added
-                mode = 2 : No flow variables added, branch-and-cut with cut-set
-                           inequalities + tailored Benders cuts (AggBendersCallback)"""
+                mode = 1 : Automatic benders, flow variables added"""
 
             if mode == 0:
                 #print('### using compact formulation ###')
@@ -921,9 +793,8 @@ def usage(filename1,runcode,capacitym):
             elif mode == 1:
                 #print('### using Automatic Benders ###')
                 self.addFlowVars()
-            elif mode == 2:
-                pass
-                #print('### using Tailored Benders ###')
+            else:
+                sys.exit('mode must be 0 or 1 (A_z-f branch-and-cut: src/azf_il.py)')
             return
 
         def triplength(self,inroute):
@@ -1120,80 +991,13 @@ def usage(filename1,runcode,capacitym):
             plt.ylim([0, 100])
             plt.show()
 
-        def check_solution(self):
-            """Rebuild every route from the incumbent (x, w) and recompute the makespan.
-
-            Each vehicle k must leave k_d to one supplier and then visit exactly the
-            demand nodes with w^k = 1, every demand node exactly once.
-            """
-            val = self.problem.solution.get_values()
-            n, nsd = len(self.N), self.s + self.d
-            succ = {}
-            for i in range(n):
-                for j in range(n):
-                    if i != j and val[self.x[i][j]] > 0.5:
-                        succ.setdefault(i, []).append(j)
-            served, makespan, ok = [], 0.0, True
-            for v in range(len(self.Nv)):
-                dep = nsd + v
-                mine = {i for i in range(self.s, nsd) if val[self.w[v][i]] > 0.5}
-                if not mine:
-                    continue
-                sups = [j for j in succ.get(dep, []) if j < self.s]
-                if len(sups) != 1:
-                    ok = False
-                    print('CHECK vehicle %d: %d supplier arcs' % (v, len(sups)))
-                    continue
-                t, i, route = self.dist[dep][sups[0]], sups[0], []
-                nxt = [j for j in succ.get(i, []) if j in mine]
-                while len(nxt) == 1 and len(route) <= self.d:
-                    t += self.dist[i][nxt[0]]
-                    i = nxt[0]
-                    route.append(i)
-                    nxt = [j for j in succ.get(i, []) if j in mine]
-                if set(route) != mine or len(route) != len(mine) or len(route) > self.vehicle_cap:
-                    ok = False
-                    print('CHECK vehicle %d: route %s does not match w %s' % (v, route, sorted(mine)))
-                served += route
-                makespan = max(makespan, t)
-            if sorted(served) != list(range(self.s, nsd)):
-                ok = False
-                print('CHECK: demand nodes not served exactly once')
-            obj = self.problem.solution.get_objective_value()
-            print('CHECK %s: recomputed makespan %.6f, objective %.6f'
-                  % ('OK' if ok and abs(makespan - obj) < 1e-4 else 'FAILED', makespan, obj))
-
         def solve_and_report(self, mode):
             global total
             # solve problem
             self.problem.parameters.randomseed.set(10)
             try:
                 # comment out these lines if you want to use the compact flow-based formulation
-                if mode == 2:
-                    print('### using cut-set inequalities + tailored Benders (A_z-f) ###')
-                    n, nsd = len(self.N), self.s + self.d
-                    # A0: arcs of A (x not fixed to 0) that do not enter a depot
-                    ub = self.problem.variables.get_upper_bounds()
-                    arcs = [(i, j) for i in range(n) for j in range(nsd)
-                            if i != j and ub[self.x[i][j]] > 0.5]
-                    # t_G(i, m): shortest path from i to m in (N, A0)
-                    tG = np.full((n, n), np.inf)
-                    np.fill_diagonal(tG, 0.0)
-                    for i, j in arcs:
-                        tG[i][j] = self.dist[i][j]
-                    for l in range(n):
-                        tG = np.minimum(tG, tG[:, [l]] + tG[[l], :])
-                    cb = self.problem.register_callback(AggBendersCallback)
-                    cb.n, cb.nsd = n, nsd
-                    cb.deps = list(range(nsd, n))
-                    cb.demand = list(range(self.s, nsd))
-                    cb.arcs = arcs
-                    cb.xidx = [self.x[i][j] for i, j in arcs]
-                    cb.wrows = [self.w[v][:nsd] for v in range(len(self.Nv))]
-                    cb.z = self.z
-                    cb.dist = self.dist
-                    cb.tG = tG.tolist()
-                elif mode == 1:
+                if mode == 1:
                     self.problem.parameters.benders.strategy.set(self.problem.parameters.benders.strategy.values.full)
                 self.problem.parameters.timelimit.set(
                     int(os.environ.get('CHRVRP_TIMELIMIT', 3600)))
@@ -1238,10 +1042,6 @@ def usage(filename1,runcode,capacitym):
             #print(self.problem.solution.status[self.problem.solution.get_status()])
 
             print("Objective value = " + str(self.problem.solution.get_objective_value()))
-            if mode == 2:
-                print('callback calls %d, cut-set cuts %d, optimality cuts %d, callback time %.2f s'
-                      % (calls, fcuts, ocuts, calltime))
-                self.check_solution()
             #print("Number of connectivity cuts separated = " + str(CutCount))
             #print("Total separation time = " + str(sepTime))
             #print("Lower bound at the root node = " + str(LPlowerbound))

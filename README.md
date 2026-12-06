@@ -10,6 +10,8 @@ src/                     solvers (run with the instance file in the working dire
   bp_chrvrp.py           branch-and-price                  bp_chrvrp.py <inst> <Q> [--threads n --timelimit s]
   expt1_fast.py          disaggregated arc models          expt1_fast.py <inst> <mode> <Q>   (zxgsec, zxdefault, zftbend, zfdefault, ...)
   expt_agg.py            aggregated model (azf)            expt_agg.py <inst> 0 <Q>
+  azf_il.py              A_z-f branch-and-cut (azfil)      azf_il.py <inst> <Q>   (driver for chrvrp_azf.py, IL's code)
+  chrvrp_azf.py          A_z-f model, cut-set + tailored Benders callback (IL)
   chrvrp_io.py           .tsp instance reader
 data/
   instances/small/       S1-S20 (paper Table 1; mapping in experiments/2026-10/make_jobs.ps1)

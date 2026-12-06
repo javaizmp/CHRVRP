@@ -58,7 +58,7 @@ foreach ($j in $jobs) {
     switch -Wildcard ($j.method) {
         'bp'      { $args_ = @("`"$src\bp_chrvrp.py`"", $file, $j.Q, '--threads', $THREADS, '--timelimit', $TIMELIMIT, '--quiet') }
         'azf'     { $args_ = @("`"$src\expt_agg.py`"", $file, 0, $j.Q) }
-        'azftbend' { $args_ = @("`"$src\expt_agg.py`"", $file, 2, $j.Q) }    # A_z-f: cut-set inequalities + tailored Benders
+        'azfil'   { $args_ = @("`"$src\azf_il.py`"", $file, $j.Q) }    # A_z-f B&C: cut-set inequalities + tailored Benders (IL's code)
         'zftbend*' { $args_ = @("`"$src\expt1_fast.py`"", $file, 'zftbend', $j.Q) }
         default   { $args_ = @("`"$src\expt1_fast.py`"", $file, $j.method, $j.Q) }
     }

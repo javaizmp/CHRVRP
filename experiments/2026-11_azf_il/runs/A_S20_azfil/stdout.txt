@@ -1,0 +1,2 @@
+status time limit exceeded 107 time 3601.9379999999946 wall 3601.9951577186584
+cuts: cut-set 11726 Benders 18043

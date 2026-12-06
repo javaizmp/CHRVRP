@@ -1,0 +1,8 @@
+Lower Bound 1: Active
+Lower Bound 2: Active
+Lower Bound 3 active (mu=2, kappa=4)
+Lower Bound 4 Active (mu=2)
+### using cut-set inequalities + tailored Benders (A_z-f) ###
+Objective value = 197.77292095281942
+callback calls 3835, cut-set cuts 27690, optimality cuts 2683, callback time 10.32 s
+CHECK OK: recomputed makespan 197.772921, objective 197.772921

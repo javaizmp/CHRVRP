@@ -40,3 +40,6 @@ paper/notes/*.pdf
 
 # Experiment runner control file
 STOP
+
+# Co-author's raw code archive (the code used is in src/chrvrp_azf.py, src/azf_il.py)
+/experiments/Ivana code/

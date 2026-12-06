@@ -1,0 +1,3 @@
+status integer optimal, tolerance 102 time 47.062999999994645 wall 47.065943479537964
+cuts: cut-set 308 Benders 1003
+CHECK OK, makespan 119.72170305741687
