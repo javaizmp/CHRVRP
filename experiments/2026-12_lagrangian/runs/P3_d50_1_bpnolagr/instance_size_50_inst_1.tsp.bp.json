@@ -1,0 +1,143 @@
+{
+ "status": "optimal",
+ "obj": 107.70236037673868,
+ "lb": 107.70227466633371,
+ "root_lb": 107.70227466633371,
+ "time": 42.906901121139526,
+ "columns": 4441,
+ "routes": [
+  {
+   "vehicle": 6,
+   "supplier": 2,
+   "customers": [
+    19,
+    24,
+    47,
+    41,
+    22,
+    12,
+    45,
+    11
+   ],
+   "time": 102.79924687785419
+  },
+  {
+   "vehicle": 4,
+   "supplier": 1,
+   "customers": [
+    35,
+    38,
+    29,
+    17,
+    8,
+    18,
+    5
+   ],
+   "time": 105.6094379261597
+  },
+  {
+   "vehicle": 5,
+   "supplier": 0,
+   "customers": [
+    20,
+    28,
+    48,
+    31,
+    30,
+    39,
+    34
+   ],
+   "time": 107.16033485271934
+  },
+  {
+   "vehicle": 0,
+   "supplier": 2,
+   "customers": [
+    15,
+    6,
+    33,
+    10,
+    46,
+    37,
+    7,
+    25
+   ],
+   "time": 102.8171312785547
+  },
+  {
+   "vehicle": 3,
+   "supplier": 2,
+   "customers": [
+    32,
+    49,
+    0,
+    21,
+    26,
+    1,
+    27,
+    13
+   ],
+   "time": 105.28779695247692
+  },
+  {
+   "vehicle": 1,
+   "supplier": 1,
+   "customers": [
+    23,
+    16,
+    3,
+    9,
+    44,
+    40,
+    2
+   ],
+   "time": 107.70236037673868
+  },
+  {
+   "vehicle": 2,
+   "supplier": 0,
+   "customers": [
+    42,
+    4,
+    14,
+    43,
+    36
+   ],
+   "time": 106.56714064946402
+  }
+ ],
+ "nodes": 17,
+ "lp_solves": 66,
+ "lp_time": 0.1516108512878418,
+ "pricing_time": 41.462679386138916,
+ "pool_ip_time": 0.9738705158233643,
+ "bp_runs": 17,
+ "threads": 6,
+ "lagrangian": false,
+ "cg": {
+  "A": {
+   "nodes_feasible": 3,
+   "inf_early": 0,
+   "inf_conv": 14,
+   "lp_solves": 66,
+   "heur_rounds": 63,
+   "exact_rounds": 47,
+   "columns": 4427,
+   "shadow_nodes": 6,
+   "shadow_lp_solves": 14,
+   "shadow_exact_rounds": 14
+  },
+  "B": {
+   "nodes_feasible": 0,
+   "inf_early": 0,
+   "inf_conv": 0,
+   "lp_solves": 0,
+   "heur_rounds": 0,
+   "exact_rounds": 0,
+   "columns": 0,
+   "shadow_nodes": 0,
+   "shadow_lp_solves": 0,
+   "shadow_exact_rounds": 0
+  }
+ }
+}

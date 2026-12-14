@@ -1,0 +1,114 @@
+{
+ "status": "optimal",
+ "obj": 111.74845231293979,
+ "lb": 111.74835637904383,
+ "root_lb": 111.74835637904383,
+ "time": 0.5667588710784912,
+ "columns": 1344,
+ "routes": [
+  {
+   "vehicle": 0,
+   "supplier": 2,
+   "customers": [
+    19,
+    10,
+    16,
+    25,
+    3,
+    21,
+    12
+   ],
+   "time": 107.70905699723122
+  },
+  {
+   "vehicle": 4,
+   "supplier": 2,
+   "customers": [
+    14,
+    13,
+    11
+   ],
+   "time": 110.16957950852112
+  },
+  {
+   "vehicle": 3,
+   "supplier": 0,
+   "customers": [
+    4,
+    24,
+    1,
+    2,
+    22,
+    29,
+    18
+   ],
+   "time": 109.6082291468739
+  },
+  {
+   "vehicle": 1,
+   "supplier": 1,
+   "customers": [
+    7,
+    5,
+    26,
+    15,
+    23,
+    8
+   ],
+   "time": 111.74845231293979
+  },
+  {
+   "vehicle": 2,
+   "supplier": 2,
+   "customers": [
+    28,
+    17,
+    9,
+    0,
+    6,
+    20,
+    27
+   ],
+   "time": 110.82607942919536
+  }
+ ],
+ "nodes": 17,
+ "lp_solves": 36,
+ "lp_time": 0.021186113357543945,
+ "pricing_time": 0.37815284729003906,
+ "pool_ip_time": 0.15036964416503906,
+ "bp_runs": 17,
+ "threads": 6,
+ "lagrangian": true,
+ "drop_nonpositive": false,
+ "cg": {
+  "A": {
+   "nodes_feasible": 2,
+   "inf_early": 3,
+   "inf_conv": 12,
+   "lp_solves": 36,
+   "heur_rounds": 34,
+   "exact_rounds": 27,
+   "columns": 1334,
+   "shadow_nodes": 0,
+   "shadow_lp_solves": 0,
+   "shadow_exact_rounds": 0,
+   "heur_labels": 54218,
+   "exact_labels": 180656
+  },
+  "B": {
+   "nodes_feasible": 0,
+   "inf_early": 0,
+   "inf_conv": 0,
+   "lp_solves": 0,
+   "heur_rounds": 0,
+   "exact_rounds": 0,
+   "columns": 0,
+   "shadow_nodes": 0,
+   "shadow_lp_solves": 0,
+   "shadow_exact_rounds": 0,
+   "heur_labels": 0,
+   "exact_labels": 0
+  }
+ }
+}

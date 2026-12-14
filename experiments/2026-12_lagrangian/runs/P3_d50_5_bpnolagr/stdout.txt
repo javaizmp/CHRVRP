@@ -1,0 +1,1 @@
+instance_size_50_inst_5.tsp  status=optimal  obj=107.8597  lb=107.8597  root_lb=105.5770  time=895.05s  nodes=2021  cols=8322

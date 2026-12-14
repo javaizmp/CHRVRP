@@ -1,0 +1,143 @@
+{
+ "status": "optimal",
+ "obj": 107.8597359460742,
+ "lb": 107.85966628108076,
+ "root_lb": 105.57695344138187,
+ "time": 895.0507779121399,
+ "columns": 8322,
+ "routes": [
+  {
+   "vehicle": 0,
+   "supplier": 1,
+   "customers": [
+    40,
+    35,
+    46,
+    16,
+    25,
+    9,
+    34
+   ],
+   "time": 105.77190297227975
+  },
+  {
+   "vehicle": 1,
+   "supplier": 1,
+   "customers": [
+    32,
+    10,
+    38,
+    33,
+    29,
+    17,
+    36,
+    30,
+    2,
+    41
+   ],
+   "time": 105.52279134794206
+  },
+  {
+   "vehicle": 2,
+   "supplier": 2,
+   "customers": [
+    3,
+    13,
+    49,
+    11,
+    27,
+    43,
+    0
+   ],
+   "time": 103.07755506468635
+  },
+  {
+   "vehicle": 3,
+   "supplier": 2,
+   "customers": [
+    37,
+    45,
+    15,
+    4,
+    19,
+    14
+   ],
+   "time": 107.8597359460742
+  },
+  {
+   "vehicle": 4,
+   "supplier": 0,
+   "customers": [
+    12,
+    6,
+    39,
+    23,
+    44,
+    5,
+    7
+   ],
+   "time": 105.9640690344446
+  },
+  {
+   "vehicle": 5,
+   "supplier": 0,
+   "customers": [
+    22,
+    47,
+    21,
+    24,
+    1,
+    8,
+    20,
+    18,
+    48
+   ],
+   "time": 105.57700626913628
+  },
+  {
+   "vehicle": 6,
+   "supplier": 2,
+   "customers": [
+    28,
+    31,
+    26,
+    42
+   ],
+   "time": 103.3045536048377
+  }
+ ],
+ "nodes": 2021,
+ "lp_solves": 2974,
+ "lp_time": 26.933876037597656,
+ "pricing_time": 848.711273431778,
+ "pool_ip_time": 15.131191730499268,
+ "bp_runs": 35,
+ "threads": 6,
+ "lagrangian": false,
+ "cg": {
+  "A": {
+   "nodes_feasible": 9,
+   "inf_early": 0,
+   "inf_conv": 10,
+   "lp_solves": 62,
+   "heur_rounds": 53,
+   "exact_rounds": 34,
+   "columns": 2920,
+   "shadow_nodes": 3,
+   "shadow_lp_solves": 9,
+   "shadow_exact_rounds": 9
+  },
+  "B": {
+   "nodes_feasible": 995,
+   "inf_early": 0,
+   "inf_conv": 1007,
+   "lp_solves": 2912,
+   "heur_rounds": 1917,
+   "exact_rounds": 1878,
+   "columns": 5388,
+   "shadow_nodes": 353,
+   "shadow_lp_solves": 437,
+   "shadow_exact_rounds": 436
+  }
+ }
+}

@@ -1,0 +1,101 @@
+﻿[2026-12-07 21:27] 1/50 P2_d30_0_bpnopos
+    -> status=optimal obj=131.78675663822798 time=0.80 wall=1s other_cpu=63/63 OTHER_LOAD
+[2026-12-07 21:27] 2/50 P2_d30_1_bpnopos
+    -> status=optimal obj=115.59118692874321 time=2.24 wall=3s other_cpu=46/46 OTHER_LOAD
+[2026-12-07 21:27] 3/50 P2_d30_2_bpnopos
+    -> status=optimal obj=111.82571914767203 time=5.23 wall=6s other_cpu=36/36 OTHER_LOAD
+[2026-12-07 21:27] 4/50 P2_d30_3_bpnopos
+    -> status=optimal obj=107.12342166595523 time=0.75 wall=1s other_cpu=22/22 OTHER_LOAD
+[2026-12-07 21:27] 5/50 P2_d30_4_bpnopos
+    -> status=optimal obj=134.87767152291707 time=8.30 wall=9s other_cpu=5/5 
+[2026-12-07 21:27] 6/50 P2_d30_5_bpnopos
+    -> status=optimal obj=112.93034194549935 time=3.38 wall=4s other_cpu=11/11 
+[2026-12-07 21:27] 7/50 P2_d30_6_bpnopos
+    -> status=optimal obj=122.20738860199378 time=2.20 wall=3s other_cpu=12/12 
+[2026-12-07 21:27] 8/50 P2_d30_7_bpnopos
+    -> status=optimal obj=117.58385850403923 time=0.63 wall=1s other_cpu=51/51 OTHER_LOAD
+[2026-12-07 21:27] 9/50 P2_d30_8_bpnopos
+    -> status=optimal obj=109.7015522322482 time=0.86 wall=1s other_cpu=36/36 OTHER_LOAD
+[2026-12-07 21:27] 10/50 P2_d30_9_bpnopos
+    -> status=optimal obj=127.73787604435847 time=0.66 wall=1s other_cpu=12/12 
+[2026-12-07 21:27] 11/50 P2_d30_10_bpnopos
+    -> status=optimal obj=135.0044837602241 time=9.60 wall=10s other_cpu=0/0 
+[2026-12-07 21:28] 12/50 P2_d30_11_bpnopos
+    -> status=optimal obj=132.81983540337052 time=1.35 wall=2s other_cpu=12/12 
+[2026-12-07 21:28] 13/50 P2_d30_12_bpnopos
+    -> status=optimal obj=137.22617352693285 time=0.57 wall=1s other_cpu=5/5 
+[2026-12-07 21:28] 14/50 P2_d30_13_bpnopos
+    -> status=optimal obj=119.72451460599254 time=2.33 wall=3s other_cpu=5/5 
+[2026-12-07 21:28] 15/50 P2_d30_14_bpnopos
+    -> status=optimal obj=111.74845231293979 time=0.57 wall=1s other_cpu=22/22 OTHER_LOAD
+[2026-12-07 21:28] 16/50 P2_d30_15_bpnopos
+    -> status=optimal obj=111.09555856195456 time=0.82 wall=1s other_cpu=12/12 
+[2026-12-07 21:28] 17/50 P2_d30_16_bpnopos
+    -> status=optimal obj=126.5708633039733 time=7.55 wall=8s other_cpu=0/0 
+[2026-12-07 21:28] 18/50 P2_d30_17_bpnopos
+    -> status=optimal obj=121.47954927082299 time=0.53 wall=1s other_cpu=26/26 OTHER_LOAD
+[2026-12-07 21:28] 19/50 P2_d30_18_bpnopos
+    -> status=optimal obj=113.03764471169225 time=1.01 wall=2s other_cpu=0/0 
+[2026-12-07 21:28] 20/50 P2_d30_19_bpnopos
+    -> status=optimal obj=118.28455321336166 time=32.86 wall=33s other_cpu=90.7/137 OTHER_LOAD
+[2026-12-07 21:28] 21/50 P2_d40_0_bpnopos
+    -> status=optimal obj=123.12820712162181 time=23.56 wall=24s other_cpu=140.5/257 OTHER_LOAD
+[2026-12-07 21:29] 22/50 P2_d40_1_bpnopos
+    -> status=optimal obj=110.54963465038483 time=40.37 wall=41s other_cpu=125.7/185 OTHER_LOAD
+[2026-12-07 21:30] 23/50 P2_d40_2_bpnopos
+    -> status=optimal obj=106.06634549730916 time=16.58 wall=17s other_cpu=184.5/369 OTHER_LOAD
+[2026-12-07 21:30] 24/50 P2_d40_3_bpnopos
+    -> status=optimal obj=113.77924303123802 time=37.83 wall=38s other_cpu=81.7/129 OTHER_LOAD
+[2026-12-07 21:30] 25/50 P2_d40_4_bpnopos
+    -> status=optimal obj=129.01362181710633 time=3.14 wall=4s other_cpu=16/16 OTHER_LOAD
+[2026-12-07 21:31] 26/50 P2_d40_5_bpnopos
+    -> status=optimal obj=105.35702077472081 time=9.05 wall=10s other_cpu=5/5 
+[2026-12-07 21:31] 27/50 P2_d40_6_bpnopos
+    -> status=optimal obj=116.33398934582016 time=39.42 wall=40s other_cpu=217/416 OTHER_LOAD
+[2026-12-07 21:31] 28/50 P2_d40_7_bpnopos
+    -> status=optimal obj=122.37531572523208 time=43.95 wall=45s other_cpu=93.7/133 OTHER_LOAD
+[2026-12-07 21:32] 29/50 P2_d40_8_bpnopos
+    -> status=optimal obj=111.78604207624697 time=24.92 wall=26s other_cpu=102/194 OTHER_LOAD
+[2026-12-07 21:33] 30/50 P2_d40_9_bpnopos
+    -> status=optimal obj=119.2887555639484 time=37.60 wall=38s other_cpu=215/449 OTHER_LOAD
+[2026-12-07 21:33] 31/50 P2_d40_10_bpnopos
+    -> status=optimal obj=126.18422602357494 time=85.27 wall=86s other_cpu=172/288 OTHER_LOAD
+[2026-12-07 21:35] 32/50 P2_d40_11_bpnopos
+    -> status=optimal obj=124.9846944411634 time=1.07 wall=2s other_cpu=27/27 OTHER_LOAD
+[2026-12-07 21:35] 33/50 P2_d40_12_bpnopos
+    -> status=optimal obj=123.50621780241168 time=27.96 wall=29s other_cpu=133.5/237 OTHER_LOAD
+[2026-12-07 21:35] 34/50 P2_d40_13_bpnopos
+    -> status=optimal obj=110.0925291300647 time=2.17 wall=3s other_cpu=5/5 
+[2026-12-07 21:35] 35/50 P2_d40_14_bpnopos
+    -> status=optimal obj=116.63326285449043 time=5.02 wall=6s other_cpu=16/16 OTHER_LOAD
+[2026-12-07 21:35] 36/50 P2_d40_15_bpnopos
+    -> status=optimal obj=106.10146985823188 time=10.36 wall=11s other_cpu=5/5 
+[2026-12-07 21:35] 37/50 P2_d40_16_bpnopos
+    -> status=optimal obj=127.93546975004378 time=23.86 wall=24s other_cpu=139.5/242 OTHER_LOAD
+[2026-12-07 21:36] 38/50 P2_d40_17_bpnopos
+    -> status=optimal obj=112.83259335249409 time=76.04 wall=77s other_cpu=185.8/362 OTHER_LOAD
+[2026-12-07 21:37] 39/50 P2_d40_18_bpnopos
+    -> status=optimal obj=113.70207714731946 time=5.17 wall=6s other_cpu=6/6 
+[2026-12-07 21:37] 40/50 P2_d40_19_bpnopos
+    -> status=optimal obj=118.41656296501083 time=49.66 wall=50s other_cpu=261.8/522 OTHER_LOAD
+[2026-12-07 21:38] 41/50 P3_d50_0_bpnopos
+    -> status=optimal obj=112.5447509572308 time=51.60 wall=52s other_cpu=190.5/341 OTHER_LOAD
+[2026-12-07 21:39] 42/50 P3_d50_1_bpnopos
+    -> status=optimal obj=107.70236037673868 time=40.06 wall=41s other_cpu=135.7/204 OTHER_LOAD
+[2026-12-07 21:40] 43/50 P3_d50_2_bpnopos
+    -> status=optimal obj=108.89423851735643 time=131.66 wall=132s other_cpu=224.6/397 OTHER_LOAD
+[2026-12-07 21:42] 44/50 P3_d50_3_bpnopos
+    -> status=optimal obj=103.74774754165301 time=26.93 wall=28s other_cpu=75/144 OTHER_LOAD
+[2026-12-07 21:42] 45/50 P3_d50_4_bpnopos
+    -> status=optimal obj=124.86714412368164 time=63.25 wall=64s other_cpu=149.4/218 OTHER_LOAD
+[2026-12-07 21:43] 46/50 P3_d50_5_bpnopos
+    -> status=optimal obj=107.8597359460742 time=681.19 wall=682s other_cpu=228.9/339 OTHER_LOAD
+[2026-12-07 21:55] 47/50 P3_d50_6_bpnopos
+    -> status=optimal obj=120.21819330202032 time=67.54 wall=68s other_cpu=171.8/369 OTHER_LOAD
+[2026-12-07 21:56] 48/50 P3_d50_7_bpnopos
+    -> status=optimal obj=109.39738377584642 time=369.34 wall=370s other_cpu=191.2/504 OTHER_LOAD
+[2026-12-07 22:02] 49/50 P3_d50_8_bpnopos
+    -> status=optimal obj=110.51726650434627 time=3.62 wall=4s other_cpu=11/11 
+[2026-12-07 22:02] 50/50 P3_d50_9_bpnopos
+    -> status=optimal obj=114.49411060356537 time=938.98 wall=940s other_cpu=234.5/624 OTHER_LOAD
+[2026-12-07 22:18] runner finished

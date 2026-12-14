@@ -1,0 +1,160 @@
+{
+ "status": "optimal",
+ "obj": 109.67844409456315,
+ "lb": 109.67837137459287,
+ "root_lb": 109.67837137459287,
+ "time": 19.11223030090332,
+ "columns": 6509,
+ "routes": [
+  {
+   "vehicle": 0,
+   "supplier": 0,
+   "customers": [
+    30,
+    45,
+    57,
+    17
+   ],
+   "time": 108.7141511693854
+  },
+  {
+   "vehicle": 2,
+   "supplier": 2,
+   "customers": [
+    55,
+    41,
+    25,
+    39,
+    22
+   ],
+   "time": 107.88663041319688
+  },
+  {
+   "vehicle": 7,
+   "supplier": 0,
+   "customers": [
+    59,
+    46,
+    43,
+    11,
+    21,
+    15,
+    0,
+    50,
+    14,
+    34
+   ],
+   "time": 108.28330100018582
+  },
+  {
+   "vehicle": 4,
+   "supplier": 0,
+   "customers": [
+    28,
+    26,
+    51,
+    12,
+    19,
+    4,
+    9,
+    52
+   ],
+   "time": 109.67844409456315
+  },
+  {
+   "vehicle": 3,
+   "supplier": 0,
+   "customers": [
+    54,
+    18,
+    2,
+    32,
+    20,
+    47,
+    24,
+    10
+   ],
+   "time": 106.95641016256418
+  },
+  {
+   "vehicle": 5,
+   "supplier": 1,
+   "customers": [
+    8,
+    56,
+    13,
+    27,
+    53,
+    37
+   ],
+   "time": 102.66119079401376
+  },
+  {
+   "vehicle": 1,
+   "supplier": 2,
+   "customers": [
+    3,
+    23,
+    44,
+    58,
+    33,
+    31,
+    35,
+    36,
+    16,
+    40
+   ],
+   "time": 109.04586145690422
+  },
+  {
+   "vehicle": 6,
+   "supplier": 0,
+   "customers": [
+    48,
+    5,
+    29,
+    49,
+    42,
+    7,
+    38,
+    6,
+    1
+   ],
+   "time": 109.08439215083132
+  }
+ ],
+ "nodes": 18,
+ "lp_solves": 103,
+ "lp_time": 0.2915458679199219,
+ "pricing_time": 15.252098083496094,
+ "pool_ip_time": 0.7342870235443115,
+ "bp_runs": 18,
+ "threads": 6,
+ "lagrangian": false,
+ "cg": {
+  "A": {
+   "nodes_feasible": 3,
+   "inf_early": 0,
+   "inf_conv": 15,
+   "lp_solves": 103,
+   "heur_rounds": 100,
+   "exact_rounds": 61,
+   "columns": 6493,
+   "shadow_nodes": 7,
+   "shadow_lp_solves": 23,
+   "shadow_exact_rounds": 22
+  },
+  "B": {
+   "nodes_feasible": 0,
+   "inf_early": 0,
+   "inf_conv": 0,
+   "lp_solves": 0,
+   "heur_rounds": 0,
+   "exact_rounds": 0,
+   "columns": 0,
+   "shadow_nodes": 0,
+   "shadow_lp_solves": 0,
+   "shadow_exact_rounds": 0
+  }
+ }
+}

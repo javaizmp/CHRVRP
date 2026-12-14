@@ -1,0 +1,160 @@
+{
+ "status": "optimal",
+ "obj": 108.52143777642567,
+ "lb": 108.52136542886988,
+ "root_lb": 107.5794776802305,
+ "time": 403.524365901947,
+ "columns": 12441,
+ "routes": [
+  {
+   "vehicle": 0,
+   "supplier": 2,
+   "customers": [
+    2,
+    41,
+    22,
+    31,
+    13,
+    32,
+    30,
+    20,
+    52
+   ],
+   "time": 106.45053578476596
+  },
+  {
+   "vehicle": 1,
+   "supplier": 2,
+   "customers": [
+    5,
+    25,
+    14,
+    6
+   ],
+   "time": 96.572412745903
+  },
+  {
+   "vehicle": 2,
+   "supplier": 0,
+   "customers": [
+    53,
+    40,
+    42,
+    59
+   ],
+   "time": 107.46890247540759
+  },
+  {
+   "vehicle": 3,
+   "supplier": 0,
+   "customers": [
+    24,
+    50,
+    29,
+    37,
+    4,
+    48,
+    0
+   ],
+   "time": 108.31471041166809
+  },
+  {
+   "vehicle": 4,
+   "supplier": 1,
+   "customers": [
+    38,
+    33,
+    35,
+    26,
+    12,
+    15,
+    7,
+    28,
+    49,
+    44,
+    46
+   ],
+   "time": 108.0998943916899
+  },
+  {
+   "vehicle": 5,
+   "supplier": 2,
+   "customers": [
+    17,
+    34,
+    56,
+    55,
+    11,
+    8,
+    10,
+    23,
+    19,
+    51
+   ],
+   "time": 103.81994852895788
+  },
+  {
+   "vehicle": 6,
+   "supplier": 2,
+   "customers": [
+    43,
+    1,
+    36,
+    3,
+    57
+   ],
+   "time": 102.62682931307532
+  },
+  {
+   "vehicle": 7,
+   "supplier": 0,
+   "customers": [
+    18,
+    9,
+    39,
+    27,
+    45,
+    21,
+    58,
+    16,
+    54,
+    47
+   ],
+   "time": 108.52143777642567
+  }
+ ],
+ "nodes": 2172,
+ "lp_solves": 3294,
+ "lp_time": 60.27631187438965,
+ "pricing_time": 312.8420822620392,
+ "pool_ip_time": 23.44024634361267,
+ "bp_runs": 34,
+ "threads": 6,
+ "lagrangian": false,
+ "cg": {
+  "A": {
+   "nodes_feasible": 10,
+   "inf_early": 0,
+   "inf_conv": 10,
+   "lp_solves": 76,
+   "heur_rounds": 66,
+   "exact_rounds": 42,
+   "columns": 5567,
+   "shadow_nodes": 3,
+   "shadow_lp_solves": 9,
+   "shadow_exact_rounds": 9
+  },
+  "B": {
+   "nodes_feasible": 1073,
+   "inf_early": 0,
+   "inf_conv": 1079,
+   "lp_solves": 3218,
+   "heur_rounds": 2145,
+   "exact_rounds": 2107,
+   "columns": 6858,
+   "shadow_nodes": 364,
+   "shadow_lp_solves": 462,
+   "shadow_exact_rounds": 462
+  }
+ }
+}
