@@ -57,6 +57,8 @@ foreach ($j in $jobs) {
     $env:CHRVRP_SEED = $j.seed          # optional column (CPLEX random seed); empty = solver default
     switch -Wildcard ($j.method) {
         'bp'      { $args_ = @("`"$src\bp_chrvrp.py`"", $file, $j.Q, '--threads', $THREADS, '--timelimit', $TIMELIMIT, '--quiet') }
+        'bpnolagr' { $args_ = @("`"$src\bp_chrvrp.py`"", $file, $j.Q, '--threads', $THREADS, '--timelimit', $TIMELIMIT, '--quiet', '--no-lagrangian') }   # no pruning by the Lagrangian bound
+        'bpnopos' { $args_ = @("`"$src\bp_chrvrp.py`"", $file, $j.Q, '--threads', $THREADS, '--timelimit', $TIMELIMIT, '--quiet', '--drop-nonpositive') }   # pricing ignores customers with pi_j <= 0
         'azf'     { $args_ = @("`"$src\expt_agg.py`"", $file, 0, $j.Q) }
         'azfil'   { $args_ = @("`"$src\azf_il.py`"", $file, $j.Q) }    # A_z-f B&C: cut-set inequalities + tailored Benders (IL's code)
         'zftbend*' { $args_ = @("`"$src\expt1_fast.py`"", $file, 'zftbend', $j.Q) }
@@ -89,7 +91,7 @@ foreach ($j in $jobs) {
     if ($j.LPREL -eq '1') {
         $l = Read-Lines "$dir\${file}lprel"
         if ($l) { $r.lp = $l[0]; $r.status = $l[1] }
-    } elseif ($j.method -eq 'bp') {
+    } elseif ($j.method -like 'bp*') {
         if (Test-Path "$dir\$file.bp.json") {
             $b = Get-Content "$dir\$file.bp.json" -Raw | ConvertFrom-Json
             $r.status = $b.status; $r.obj = $b.obj; $r.time = [math]::Round($b.time, 2); $r.bound = $b.lb

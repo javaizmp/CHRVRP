@@ -22,7 +22,10 @@ whether every customer can be covered by at most one route per vehicle.
   maximising sum pi_j  (reduced cost = -sum pi_j - sigma_k), solved by a
   numba-compiled labelling algorithm with time/prize/count/visited(+unreachable)
   dominance; a label-limited heuristic pass runs first, the exact pass only
-  when it finds nothing.
+  when it finds nothing. With --drop-nonpositive, demand nodes with pi_j <= 0
+  are left out of the pricing graph. This keeps the pricing optimum: removing
+  such a node from a route does not lower its prize, does not lengthen it
+  (triangle inequality on t, and h_k(l) <= h_k(j) + t_jl), and frees capacity.
 
   Branching on f_jk = sum_{r in R_k} a_jr lambda_r (customer j served by
   vehicle k). Once every f_jk is integral, every positive route of vehicle k
@@ -32,7 +35,9 @@ whether every customer can be covered by at most one route per vehicle.
   Outer loop: bisection on T between a proven lower bound LB and the best
   solution value UB. A node is pruned as infeasible when the Lagrangian bound
   z_RMP + sum_k min(0, min_rc_k) > 0. A feasible run lowers UB to the found
-  makespan (<= T); an infeasible run raises LB to T.
+  makespan (<= T); an infeasible run raises LB to T. With --no-lagrangian a node
+  is declared infeasible only after column generation has converged (for the
+  experiment that measures the bound; counters in the "cg" entry of .bp.json).
 
 Two semantics for unused vehicles:
   default           : paper constraint (da5) "<= 1"; a vehicle may stay at its
@@ -261,21 +266,25 @@ def check_solution(inst, routes):
 # Pricing
 # ---------------------------------------------------------------------------
 
-def price(inst, k, pi, sigma_k, T, forbid_mask, label_limit=0, max_cols=50, stop=None):
+def price(inst, k, pi, sigma_k, T, forbid_mask, label_limit=0, max_cols=50, stop=None,
+          drop_nonpositive=False):
     """Elementary capacitated orienteering by labelling.
 
-    Returns (columns, min_rc): columns are customer sequences with reduced cost
-    < -RC_TOL (best max_cols of them), min_rc is the most negative reduced cost
-    found (exact when label_limit == 0, else heuristic). Extensions that cannot
-    beat reduced cost 0 are pruned, so min_rc is exact only below 0.
+    Returns (columns, min_rc, labels): columns are customer sequences with reduced
+    cost < -RC_TOL (best max_cols of them), min_rc is the most negative reduced cost
+    found (exact when label_limit == 0, else heuristic), labels is the number of
+    labels created. Extensions that cannot beat reduced cost 0 are pruned, so
+    min_rc is exact only below 0. drop_nonpositive: leave out customers with
+    pi_j <= 0 (exact, see the module docstring).
     If stop[0] is set (by the solver's time-limit timer) the labelling stops
     and None is returned.
     """
     d = inst.nd
     if stop is None:
         stop = np.zeros(1, np.uint8)
-    allowed = np.array([j for j in range(d) if not (forbid_mask >> j) & 1], dtype=np.int64)
     prize = np.asarray(pi, dtype=np.float64)
+    allowed = np.array([j for j in range(d) if not (forbid_mask >> j) & 1
+                        and not (drop_nonpositive and prize[j] <= 0)], dtype=np.int64)
     thr = -sigma_k + RC_TOL                 # need prize > thr for rc < -RC_TOL
     pos = np.sort(prize[allowed][prize[allowed] > 0])[::-1]
     topadd = np.zeros(inst.Q + 1)           # topadd[r]: best prize from r more customers
@@ -285,9 +294,10 @@ def price(inst, k, pi, sigma_k, T, forbid_mask, label_limit=0, max_cols=50, stop
                                     thr, topadd, label_limit, (d + 63) // 64, stop)
     if aborted:
         return None
+    nlab = len(node) - 1                     # labels created, without the root
     good = np.nonzero(pz[1:] > thr)[0] + 1   # skip the root (the empty route)
     if len(good) == 0:
-        return [], 0.0
+        return [], 0.0, nlab
     good = good[np.argsort(-pz[good], kind="stable")][:max_cols]
     cols = []
     for i in good:
@@ -296,7 +306,7 @@ def price(inst, k, pi, sigma_k, T, forbid_mask, label_limit=0, max_cols=50, stop
             seq.append(int(node[i]))
             i = par[i]
         cols.append(tuple(reversed(seq)))
-    return cols, float(-pz[good[0]] - sigma_k)
+    return cols, float(-pz[good[0]] - sigma_k), nlab
 
 
 @njit(cache=True, nogil=True)
@@ -509,8 +519,14 @@ class Master:
 # ---------------------------------------------------------------------------
 
 class Solver:
-    def __init__(self, inst, timelimit, verbose=True, pool_ip_time=10.0, threads=1):
+    def __init__(self, inst, timelimit, verbose=True, pool_ip_time=10.0, threads=1,
+                 lagrangian=True, drop_nonpositive=False):
         self.inst = inst
+        self.drop_nonpositive = drop_nonpositive   # pricing ignores customers with pi_j <= 0
+        # lagrangian=False: a node is declared infeasible only once column generation
+        # has converged (no column with negative reduced cost), as in Lysgaard and
+        # Gadegaard (2026); used to measure what the Lagrangian bound saves
+        self.lagrangian = lagrangian
         self.master = Master(inst)
         self.deadline = time.time() + timelimit
         # set at the deadline; the labelling kernel polls it so that a single
@@ -525,7 +541,21 @@ class Solver:
         workers = min(threads, inst.nv)
         self.pool = ThreadPoolExecutor(max_workers=workers) if workers > 1 else None
         self.stats = {"nodes": 0, "lp_solves": 0, "lp_time": 0.0, "pricing_time": 0.0,
-                      "pool_ip_time": 0.0, "bp_runs": 0, "threads": threads}
+                      "pool_ip_time": 0.0, "bp_runs": 0, "threads": threads,
+                      "lagrangian": lagrangian, "drop_nonpositive": drop_nonpositive}
+        # column-generation counters per phase (A: root bisection, B: branch-and-price).
+        # Node outcomes: feasible; inf_early = Lagrangian bound > 0 while pricing still
+        # found columns (only with lagrangian=True); inf_conv = infeasible once no
+        # column was found. shadow_* (lagrangian=False only): nodes where the bound
+        # was positive before convergence, and the LP solves / exact pricing rounds
+        # spent after that point, i.e. what the bound would have saved there.
+        # heur_labels / exact_labels: labels created in the heuristic / exact pricing passes.
+        keys = ("nodes_feasible", "inf_early", "inf_conv", "lp_solves", "heur_rounds",
+                "exact_rounds", "columns", "shadow_nodes", "shadow_lp_solves",
+                "shadow_exact_rounds", "heur_labels", "exact_labels")
+        self.cg = {ph: dict.fromkeys(keys, 0) for ph in "AB"}
+        self.stats["cg"] = self.cg
+        self.phase = "A"
         self._pool_ip_size = -1
 
     def log(self, msg):
@@ -540,7 +570,9 @@ class Solver:
         """Solve the node LP at threshold T. Returns (status, x) with status in
         {'infeasible', 'feasible', 'timeout'}; x are the route values."""
         inst, m = self.inst, self.master
+        cg = self.cg[self.phase]
         m.set_active(T, forbid)
+        shadow = None                        # [LP solves, exact rounds] after the bound was > 0
         while True:
             if self.timed_out():
                 return "timeout", None
@@ -548,14 +580,21 @@ class Solver:
             obj, pi, sigma, x = m.solve()
             self.stats["lp_time"] += time.time() - t0
             self.stats["lp_solves"] += 1
+            cg["lp_solves"] += 1
+            if shadow is not None:
+                shadow[0] += 1
             if obj <= FEAS_TOL:
+                cg["nodes_feasible"] += 1
                 return "feasible", x
             t0 = time.time()
             added, exact = 0, False
             for limit in (8, 0):             # heuristic labelling first, then exact
+                cg["exact_rounds" if limit == 0 else "heur_rounds"] += 1
+                if limit == 0 and shadow is not None:
+                    shadow[1] += 1
                 rc_sum = 0.0
                 job = lambda k: price(inst, k, pi, sigma[k], T, forbid[k], label_limit=limit,
-                                      stop=self.stop)
+                                      stop=self.stop, drop_nonpositive=self.drop_nonpositive)
                 if self.pool is None:
                     results = map(job, range(inst.nv))
                 else:
@@ -564,8 +603,9 @@ class Solver:
                 if any(res is None for res in results):     # pricing hit the time limit
                     self.stats["pricing_time"] += time.time() - t0
                     return "timeout", None
-                for k, (seqs, min_rc) in enumerate(results):
+                for k, (seqs, min_rc, nlab) in enumerate(results):
                     rc_sum += min_rc
+                    cg["exact_labels" if limit == 0 else "heur_labels"] += nlab
                     for seq in seqs:
                         if m.add_route(Route(inst, k, seq)):
                             added += 1
@@ -573,14 +613,25 @@ class Solver:
                     break
                 exact = True
             self.stats["pricing_time"] += time.time() - t0
+            cg["columns"] += added
             infeas_tol = FEAS_TOL + inst.nv * RC_TOL
             if exact:
                 # Lagrangian bound with exact pricing: z_LP >= z_RMP + sum_k min_rc_k
                 if obj + rc_sum > infeas_tol:
-                    return "infeasible", None
+                    if self.lagrangian:
+                        cg["inf_early" if added else "inf_conv"] += 1
+                        return "infeasible", None
+                    if added and shadow is None:
+                        shadow = [0, 0]
             if not added:
                 if obj > infeas_tol:
+                    cg["inf_conv"] += 1
+                    if shadow is not None:
+                        cg["shadow_nodes"] += 1
+                        cg["shadow_lp_solves"] += shadow[0]
+                        cg["shadow_exact_rounds"] += shadow[1]
                     return "infeasible", None   # converged with obj > 0
+                cg["nodes_feasible"] += 1
                 return "feasible", x
 
     def pool_ip(self, T):
@@ -722,6 +773,7 @@ class Solver:
                  % (root_lb, UB, 100 * (UB - root_lb) / UB, time.time() - t_start))
 
         # Phase B: exact bisection with full branch-and-price feasibility runs
+        self.phase = "B"
         status = "optimal"
         while UB - LB > tol:
             if self.timed_out():
@@ -763,12 +815,20 @@ def main():
                          "supplier, so an unused vehicle costs its depot-supplier time")
     ap.add_argument("--threads", type=int, default=1,
                     help="pricing threads and pool-IP CPLEX threads; 0 = all cores")
+    ap.add_argument("--no-lagrangian", action="store_true",
+                    help="declare a node infeasible only after column generation has "
+                         "converged (no pruning by the Lagrangian bound)")
+    ap.add_argument("--drop-nonpositive", action="store_true",
+                    help="leave customers with dual pi_j <= 0 out of the pricing graph "
+                         "(exact under the triangle inequality)")
     ap.add_argument("--quiet", action="store_true")
     args = ap.parse_args()
     threads = args.threads if args.threads > 0 else os.cpu_count()
 
     inst = Instance(args.instance, args.capacity, args.forced_vehicles)
-    solver = Solver(inst, args.timelimit, verbose=not args.quiet, threads=threads)
+    solver = Solver(inst, args.timelimit, verbose=not args.quiet, threads=threads,
+                    lagrangian=not args.no_lagrangian,
+                    drop_nonpositive=args.drop_nonpositive)
     res = solver.solve(args.tol)
     print("%s  status=%s  obj=%.4f  lb=%.4f  root_lb=%.4f  time=%.2fs  nodes=%d  cols=%d"
           % (args.instance, res["status"], res["obj"], res["lb"], res["root_lb"],
