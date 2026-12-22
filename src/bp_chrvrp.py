@@ -40,11 +40,11 @@ whether every customer can be covered by at most one route per vehicle.
   experiment that measures the bound; counters in the "cg" entry of .bp.json).
 
 Two semantics for unused vehicles:
-  default           : paper constraint (da5) "<= 1"; a vehicle may stay at its
+  default           : paper constraint (3.6e) "<= 1"; a vehicle may stay at its
                       depot, and its empty route costs 0.
-  --forced-vehicles : every vehicle drives to a supplier (C4 in expt1_fast.py
-                      is "= 1"), so an unused vehicle still costs
-                      min_s t(k_d, s) -- reproduces zxgsec's optima exactly.
+  --forced-vehicles : every vehicle drives to a supplier, so an unused vehicle
+                      still costs min_s t(k_d, s). Matches expt1_fast.py
+                      run with CHRVRP_FORCED_VEHICLES=1 (C4 "= 1").
 
 Parallelism (--threads N): the |K| pricing problems of an iteration share the
 same duals and are independent, so they run concurrently in a thread pool (the

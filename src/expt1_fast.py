@@ -23,7 +23,7 @@ table = 0
 #   CHRVRP_LB="1234"          lower bounds to add (any subset of 1-4; "" = none)
 #   CHRVRP_BETATIGHT=1        beta-tightening of tailored Benders cuts
 #   CHRVRP_FORCED_VEHICLES=1  C4 "= 1" (every vehicle visits a supplier);
-#                             default is the paper's (da5) "<= 1"
+#                             default is the paper's (3.6e) "<= 1"
 _lbs = os.environ.get('CHRVRP_LB', '')
 lowerb1 = int('1' in _lbs)
 lowerb2 = int('2' in _lbs)
@@ -680,7 +680,7 @@ def usage(filename1,runcode,capacitym):
                                            senses=["E"],
                                            rhs=[1.0])"""
 
-            #C4 = Each vehicle visits at most one supply point (paper da5);
+            #C4 = Each vehicle visits at most one supply point (paper 3.6e);
             # "= 1" with CHRVRP_FORCED_VEHICLES=1
             # sum_[j in Ns] {w[v][j]} <= 1 forall v in V
             for v in ([] if NOSUP else self.Nv):

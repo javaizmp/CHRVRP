@@ -22,8 +22,8 @@ Requirements:  pip install docplex cplex
 Two solution methods are available:
     compact (default)  the full model with flow variables, solved by CPLEX
     --bc               branch-and-cut: the flow variables are projected out and replaced
-                       by the cut-set inequalities (5.8) and the tailored Benders cuts
-                       (7.3), with the closed-form coefficients of Proposition 9
+                       by the cut-set inequalities (5.7) and the tailored Benders cuts
+                       (5.8), with the closed-form coefficients of Proposition 9
 
 Usage
     python chrvrp_azf.py --random 3 2 8 --Q 4 --seed 1
@@ -329,7 +329,7 @@ def build_master(inst, lower_bounds=True, name="A_z-f_master"):
                 mdl.add_constraint(w[i, k] == 0)
         mdl.add_constraint(mdl.sum(w[i, k] for i in N) <= inst.Q + 2)     # (3.6i)
         mdl.add_constraint(mdl.sum(x[kd, s] for s in Ns) <= 1)            # (3.6e)
-        for s in Ns:                                                      # (5.8) for S = {s}
+        for s in Ns:                                                      # (5.7) for S = {s}
             mdl.add_constraint(x[kd, s] >= w[s, k])
     for j in N:
         mdl.add_constraint(mdl.sum(x[a] for a in in_arcs[j]) == mdl.sum(x[a] for a in out_arcs[j]))  # (3.6b)
@@ -377,7 +377,7 @@ def benders_coefficients(inst, k, m, d):
 
 
 class CutCallback(ConstraintCallbackMixin, LazyConstraintCallback):
-    """Separates cut-set inequalities (5.8) and tailored Benders cuts (7.3) at integer solutions."""
+    """Separates cut-set inequalities (5.7) and tailored Benders cuts (5.8) at integer solutions."""
 
     def __init__(self, env):
         LazyConstraintCallback.__init__(self, env)

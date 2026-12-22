@@ -14,7 +14,7 @@ src/                     solvers (run with the instance file in the working dire
   chrvrp_azf.py          A_z-f model, cut-set + tailored Benders callback (IL)
   chrvrp_io.py           .tsp instance reader
 data/
-  instances/small/       S1-S20 (paper Table 1; mapping in experiments/2026-10/make_jobs.ps1)
+  instances/small/       S1-S20 (paper Table 2; mapping in experiments/2026-10/make_jobs.ps1)
   instances/size30/      Size 30, one folder per V/Q setting (experiments use V5Q7)
   instances/size40/      Size 40
   generator/             instance generator script
