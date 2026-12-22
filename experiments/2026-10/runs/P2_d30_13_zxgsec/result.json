@@ -10,17 +10,17 @@
     "threads":  6,
     "status":  "102",
     "obj":  "119.72",
-    "time":  "386.26",
+    "time":  "380.68",
     "gap":  "0.0",
     "bound":  "119.72",
     "nodes":  "116328",
     "lp":  "",
-    "wall":  387.3,
+    "wall":  381.7,
     "exit":  null,
     "killed":  false,
-    "other_cpu_mean":  16.3,
-    "other_cpu_max":  70,
-    "other_top":  "WmiPrvSE msedgewebview2 System",
+    "other_cpu_mean":  501.8,
+    "other_cpu_max":  598,
+    "other_top":  "python WmiPrvSE NVDisplay.Container",
     "flag":  "OTHER_LOAD",
-    "start":  "2026-10-19T21:18:58"
+    "start":  "2026-12-22T02:00:45"
 }

@@ -10,17 +10,17 @@
     "threads":  6,
     "status":  "102",
     "obj":  "115.59",
-    "time":  "1129.52",
+    "time":  "1103.28",
     "gap":  "0.0",
     "bound":  "115.58",
     "nodes":  "250484",
     "lp":  "",
-    "wall":  1130.9,
+    "wall":  1104.8,
     "exit":  null,
     "killed":  false,
-    "other_cpu_mean":  73.4,
-    "other_cpu_max":  142,
-    "other_top":  "TenorshareUpdateAssistantService System msedgewebview2",
+    "other_cpu_mean":  317.4,
+    "other_cpu_max":  573,
+    "other_top":  "python WmiPrvSE System",
     "flag":  "OTHER_LOAD",
-    "start":  "2026-10-19T17:02:19"
+    "start":  "2026-12-21T21:05:59"
 }

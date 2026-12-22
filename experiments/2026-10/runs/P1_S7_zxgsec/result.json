@@ -10,17 +10,17 @@
     "threads":  6,
     "status":  "101",
     "obj":  "119.89",
-    "time":  "0.21",
+    "time":  "0.25",
     "gap":  "0.0",
     "bound":  "119.89",
     "nodes":  "429",
     "lp":  "",
-    "wall":  1.1,
+    "wall":  1.2,
     "exit":  null,
     "killed":  false,
-    "other_cpu_mean":  85,
-    "other_cpu_max":  85,
-    "other_top":  "System TenorshareUpdateAssistantService WmiPrvSE",
+    "other_cpu_mean":  42,
+    "other_cpu_max":  42,
+    "other_top":  "OneDrive.Sync.Service System",
     "flag":  "OTHER_LOAD",
-    "start":  "2026-10-19T13:28:17"
+    "start":  "2026-12-21T17:38:17"
 }

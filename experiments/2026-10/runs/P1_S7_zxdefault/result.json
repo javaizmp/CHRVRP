@@ -10,17 +10,17 @@
     "threads":  6,
     "status":  "101",
     "obj":  "119.89",
-    "time":  "1.02",
+    "time":  "1.26",
     "gap":  "0.0",
     "bound":  "119.89",
     "nodes":  "102",
     "lp":  "",
-    "wall":  2.1,
+    "wall":  2.3,
     "exit":  null,
     "killed":  false,
-    "other_cpu_mean":  94,
-    "other_cpu_max":  94,
-    "other_top":  "msedgewebview2 System TenorshareUpdateAssistantService",
+    "other_cpu_mean":  61,
+    "other_cpu_max":  61,
+    "other_top":  "svchost MsMpEng OneDrive.Sync.Service",
     "flag":  "OTHER_LOAD",
-    "start":  "2026-10-19T13:31:13"
+    "start":  "2026-12-21T17:41:11"
 }

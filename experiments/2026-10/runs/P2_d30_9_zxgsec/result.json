@@ -10,17 +10,17 @@
     "threads":  6,
     "status":  "102",
     "obj":  "127.74",
-    "time":  "41.57",
+    "time":  "40.82",
     "gap":  "0.0",
     "bound":  "127.73",
     "nodes":  "21680",
     "lp":  "",
-    "wall":  42.7,
+    "wall":  41.9,
     "exit":  null,
     "killed":  false,
-    "other_cpu_mean":  80.3,
-    "other_cpu_max":  119,
-    "other_top":  "TenorshareUpdateAssistantService System msedgewebview2",
+    "other_cpu_mean":  386.3,
+    "other_cpu_max":  570,
+    "other_top":  "WmiPrvSE python nordvpn-service",
     "flag":  "OTHER_LOAD",
-    "start":  "2026-10-19T19:08:09"
+    "start":  "2026-12-21T23:50:01"
 }

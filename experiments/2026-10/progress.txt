@@ -1431,3 +1431,164 @@
 [2026-11-04 18:00] 2/2 P3_d90_4_bp
     -> status=timeout obj=174.5413363841315 time=3611.27 wall=3,612s other_cpu=225.9/614 OTHER_LOAD
 [2026-11-04 19:00] runner finished
+[2026-12-21 17:38] 261/450 P1_S1_zxgsec
+    -> status=101 obj=117.89 time=0.27 wall=2s other_cpu=6/6 
+[2026-12-21 17:38] 262/450 P1_S2_zxgsec
+    -> status=102 obj=120.42 time=0.16 wall=1s other_cpu=15/15 
+[2026-12-21 17:38] 263/450 P1_S3_zxgsec
+    -> status=101 obj=124.78 time=0.21 wall=1s other_cpu=0/0 
+[2026-12-21 17:38] 264/450 P1_S4_zxgsec
+    -> status=101 obj=118.17 time=0.24 wall=1s other_cpu=0/0 
+[2026-12-21 17:38] 265/450 P1_S5_zxgsec
+    -> status=101 obj=119.72 time=0.24 wall=1s other_cpu=0/0 
+[2026-12-21 17:38] 266/450 P1_S6_zxgsec
+    -> status=101 obj=112.44 time=0.29 wall=1s other_cpu=21/21 OTHER_LOAD
+[2026-12-21 17:38] 267/450 P1_S7_zxgsec
+    -> status=101 obj=119.89 time=0.25 wall=1s other_cpu=42/42 OTHER_LOAD
+[2026-12-21 17:38] 268/450 P1_S8_zxgsec
+    -> status=101 obj=118.98 time=0.2 wall=1s other_cpu=33/33 OTHER_LOAD
+[2026-12-21 17:38] 269/450 P1_S9_zxgsec
+    -> status=101 obj=116.1 time=0.22 wall=1s other_cpu=42/42 OTHER_LOAD
+[2026-12-21 17:38] 270/450 P1_S10_zxgsec
+    -> status=101 obj=109.16 time=0.14 wall=1s other_cpu=10/10 
+[2026-12-21 17:38] 271/450 P1_S11_zxgsec
+    -> status=102 obj=124.78 time=10.17 wall=11s other_cpu=10/10 
+[2026-12-21 17:38] 272/450 P1_S12_zxgsec
+    -> status=102 obj=133.73 time=5.61 wall=7s other_cpu=0/0 
+[2026-12-21 17:38] 273/450 P1_S13_zxgsec
+    -> status=102 obj=125.53 time=12.17 wall=13s other_cpu=0/0 
+[2026-12-21 17:38] 274/450 P1_S14_zxgsec
+    -> status=101 obj=128.13 time=1.51 wall=3s other_cpu=5/5 
+[2026-12-21 17:38] 275/450 P1_S15_zxgsec
+    -> status=102 obj=119.51 time=8.71 wall=10s other_cpu=10/10 
+[2026-12-21 17:39] 276/450 P1_S16_zxgsec
+    -> status=102 obj=124.71 time=13.89 wall=15s other_cpu=0/0 
+[2026-12-21 17:39] 277/450 P1_S17_zxgsec
+    -> status=102 obj=123.47 time=40.9 wall=42s other_cpu=390.3/587 OTHER_LOAD
+[2026-12-21 17:40] 278/450 P1_S18_zxgsec
+    -> status=101 obj=113.0 time=2.89 wall=4s other_cpu=5/5 
+[2026-12-21 17:40] 279/450 P1_S19_zxgsec
+    -> status=102 obj=129.48 time=29.79 wall=31s other_cpu=361.7/582 OTHER_LOAD
+[2026-12-21 17:40] 280/450 P1_S20_zxgsec
+    -> status=102 obj=129.08 time=12.29 wall=13s other_cpu=26/26 OTHER_LOAD
+[2026-12-21 17:40] 281/450 P1_S1_zxdefault
+    -> status=101 obj=117.89 time=0.95 wall=2s other_cpu=15/15 
+[2026-12-21 17:40] 282/450 P1_S2_zxdefault
+    -> status=101 obj=120.42 time=0.92 wall=2s other_cpu=49/49 OTHER_LOAD
+[2026-12-21 17:40] 283/450 P1_S3_zxdefault
+    -> status=101 obj=124.78 time=1.14 wall=2s other_cpu=0/0 
+[2026-12-21 17:41] 284/450 P1_S4_zxdefault
+    -> status=101 obj=118.17 time=0.92 wall=2s other_cpu=16/16 OTHER_LOAD
+[2026-12-21 17:41] 285/450 P1_S5_zxdefault
+    -> status=101 obj=119.72 time=2.1 wall=3s other_cpu=85/85 OTHER_LOAD
+[2026-12-21 17:41] 286/450 P1_S6_zxdefault
+    -> status=102 obj=112.44 time=2.24 wall=3s other_cpu=79/79 OTHER_LOAD
+[2026-12-21 17:41] 287/450 P1_S7_zxdefault
+    -> status=101 obj=119.89 time=1.26 wall=2s other_cpu=61/61 OTHER_LOAD
+[2026-12-21 17:41] 288/450 P1_S8_zxdefault
+    -> status=101 obj=118.98 time=1.16 wall=2s other_cpu=11/11 
+[2026-12-21 17:41] 289/450 P1_S9_zxdefault
+    -> status=101 obj=116.1 time=1.64 wall=3s other_cpu=68/68 OTHER_LOAD
+[2026-12-21 17:41] 290/450 P1_S10_zxdefault
+    -> status=101 obj=109.16 time=0.88 wall=2s other_cpu=5/5 
+[2026-12-21 17:41] 291/450 P1_S11_zxdefault
+    -> status=102 obj=124.78 time=1477.28 wall=1,480s other_cpu=562.4/771 OTHER_LOAD
+[2026-12-21 18:06] 292/450 P1_S12_zxdefault
+    -> status=101 obj=133.73 time=368.64 wall=371s other_cpu=401.7/645 OTHER_LOAD
+[2026-12-21 18:12] 293/450 P1_S13_zxdefault
+    -> status=102 obj=125.53 time=754.08 wall=756s other_cpu=558.6/665 OTHER_LOAD
+[2026-12-21 18:24] 294/450 P1_S14_zxdefault
+    -> status=101 obj=128.13 time=98.96 wall=101s other_cpu=282.1/591 OTHER_LOAD
+[2026-12-21 18:26] 295/450 P1_S15_zxdefault
+    -> status=102 obj=119.51 time=657.06 wall=659s other_cpu=503.8/669 OTHER_LOAD
+[2026-12-21 18:37] 296/450 P1_S16_zxdefault
+    -> status=102 obj=124.71 time=1581.98 wall=1,584s other_cpu=556.5/713 OTHER_LOAD
+[2026-12-21 19:03] 297/450 P1_S17_zxdefault
+    -> status=102 obj=123.47 time=1541.06 wall=1,543s other_cpu=556.5/658 OTHER_LOAD
+[2026-12-21 19:29] 298/450 P1_S18_zxdefault
+    -> status=101 obj=113.0 time=495.95 wall=498s other_cpu=554.8/693 OTHER_LOAD
+[2026-12-21 19:37] 299/450 P1_S19_zxdefault
+    -> status=102 obj=129.48 time=1259.59 wall=1,262s other_cpu=546.3/692 OTHER_LOAD
+[2026-12-21 19:59] 300/450 P1_S20_zxdefault
+    -> status=101 obj=129.08 time=736.94 wall=739s other_cpu=478.2/649 OTHER_LOAD
+[2026-12-21 20:11] 301/450 P2_d30_0_zxgsec
+    -> status=102 obj=131.79 time=3276.46 wall=3,280s other_cpu=271.7/579 OTHER_LOAD
+[2026-12-21 21:05] 302/450 P2_d30_1_zxgsec
+    -> status=102 obj=115.59 time=1103.28 wall=1,105s other_cpu=317.4/573 OTHER_LOAD
+[2026-12-21 21:24] 303/450 P2_d30_2_zxgsec
+    -> status=102 obj=111.83 time=687.58 wall=689s other_cpu=399.9/582 OTHER_LOAD
+[2026-12-21 21:35] 304/450 P2_d30_3_zxgsec
+    -> status=102 obj=107.12 time=92.77 wall=94s other_cpu=500/591 OTHER_LOAD
+[2026-12-21 21:37] 305/450 P2_d30_4_zxgsec
+    -> status=107 obj=139.4 time=3610.6 wall=3,649s other_cpu=323.4/601 OTHER_LOAD
+[2026-12-21 22:38] 306/450 P2_d30_5_zxgsec
+    -> status=107 obj=112.93 time=3600.49 wall=3,608s other_cpu=266.2/586 OTHER_LOAD
+[2026-12-21 23:38] 307/450 P2_d30_6_zxgsec
+    -> status=102 obj=122.21 time=415.29 wall=416s other_cpu=572/644 OTHER_LOAD
+[2026-12-21 23:45] 308/450 P2_d30_7_zxgsec
+    -> status=102 obj=117.58 time=248.21 wall=249s other_cpu=403.8/621 OTHER_LOAD
+[2026-12-21 23:49] 309/450 P2_d30_8_zxgsec
+    -> status=102 obj=109.7 time=27.67 wall=29s other_cpu=311.5/603 OTHER_LOAD
+[2026-12-21 23:50] 310/450 P2_d30_9_zxgsec
+    -> status=102 obj=127.74 time=40.82 wall=42s other_cpu=386.3/570 OTHER_LOAD
+[2026-12-21 23:50] 311/450 P2_d30_10_zxgsec
+    -> status=107 obj=140.74 time=3604.16 wall=3,650s other_cpu=271.2/617 OTHER_LOAD
+[2026-12-22 00:51] 312/450 P2_d30_11_zxgsec
+    -> status=107 obj=132.82 time=3602.94 wall=3,648s other_cpu=245.4/735 OTHER_LOAD
+[2026-12-22 01:52] 313/450 P2_d30_12_zxgsec
+    -> status=102 obj=137.23 time=501.39 wall=502s other_cpu=476.7/605 OTHER_LOAD
+[2026-12-22 02:00] 314/450 P2_d30_13_zxgsec
+    -> status=102 obj=119.72 time=380.68 wall=382s other_cpu=501.8/598 OTHER_LOAD
+[2026-12-22 02:07] 315/450 P2_d30_14_zxgsec
+    -> status=102 obj=111.75 time=101.22 wall=102s other_cpu=379.4/621 OTHER_LOAD
+[2026-12-22 02:08] 316/450 P2_d30_15_zxgsec
+    -> status=102 obj=111.1 time=1123.93 wall=1,125s other_cpu=400.3/602 OTHER_LOAD
+[2026-12-22 02:27] 317/450 P2_d30_16_zxgsec
+    -> status=102 obj=126.57 time=2577.22 wall=2,578s other_cpu=322.3/612 OTHER_LOAD
+[2026-12-22 03:10] 318/450 P2_d30_17_zxgsec
+    -> status=102 obj=121.48 time=211.15 wall=212s other_cpu=483.4/607 OTHER_LOAD
+[2026-12-22 03:14] 319/450 P2_d30_18_zxgsec
+    -> status=102 obj=113.04 time=399.36 wall=400s other_cpu=531.5/634 OTHER_LOAD
+[2026-12-22 03:20] 320/450 P2_d30_19_zxgsec
+    -> status=102 obj=118.28 time=3076.0 wall=3,077s other_cpu=307.7/624 OTHER_LOAD
+[2026-12-22 04:12] 401/450 P1_S1_azf
+    -> status=102 obj=117.89 time=300.86 wall=302s other_cpu=542.6/642 OTHER_LOAD
+[2026-12-22 04:17] 402/450 P1_S2_azf
+    -> status=102 obj=120.42 time=688.45 wall=689s other_cpu=589.5/705 OTHER_LOAD
+[2026-12-22 04:28] 403/450 P1_S3_azf
+    -> status=102 obj=124.78 time=724.62 wall=726s other_cpu=567/646 OTHER_LOAD
+[2026-12-22 04:40] 404/450 P1_S4_azf
+    -> status=101 obj=118.17 time=533.45 wall=535s other_cpu=569.4/645 OTHER_LOAD
+[2026-12-22 04:49] 405/450 P1_S5_azf
+    -> status=102 obj=119.72 time=743.09 wall=744s other_cpu=586.8/685 OTHER_LOAD
+[2026-12-22 05:02] 406/450 P1_S6_azf
+    -> status=101 obj=112.44 time=900.18 wall=901s other_cpu=575.2/739 OTHER_LOAD
+[2026-12-22 05:17] 407/450 P1_S7_azf
+    -> status=101 obj=119.89 time=883.98 wall=885s other_cpu=589.4/646 OTHER_LOAD
+[2026-12-22 05:31] 408/450 P1_S8_azf
+    -> status=102 obj=118.98 time=635.89 wall=637s other_cpu=583.2/645 OTHER_LOAD
+[2026-12-22 05:42] 409/450 P1_S9_azf
+    -> status=101 obj=116.1 time=505.96 wall=507s other_cpu=572.5/931 OTHER_LOAD
+[2026-12-22 05:50] 410/450 P1_S10_azf
+    -> status=102 obj=109.16 time=368.96 wall=370s other_cpu=567.8/651 OTHER_LOAD
+[2026-12-22 05:57] 411/450 P1_S11_azf
+    -> status=107 obj=188.75 time=3600.03 wall=3,601s other_cpu=477.5/698 OTHER_LOAD
+[2026-12-22 06:57] 412/450 P1_S12_azf
+    -> status=107 obj=237.22 time=3600.09 wall=3,601s other_cpu=473.5/756 OTHER_LOAD
+[2026-12-22 07:57] 413/450 P1_S13_azf
+    -> status=107 obj=198.2 time=3600.06 wall=3,601s other_cpu=285.3/743 OTHER_LOAD
+[2026-12-22 08:57] 414/450 P1_S14_azf
+    -> status=107 obj=179.54 time=3600.04 wall=3,601s other_cpu=481.7/746 OTHER_LOAD
+[2026-12-22 09:57] 415/450 P1_S15_azf
+    -> status=107 obj=198.44 time=3600.11 wall=3,601s other_cpu=463.7/762 OTHER_LOAD
+[2026-12-22 10:57] 416/450 P1_S16_azf
+    -> status=107 obj=178.72 time=3600.49 wall=3,602s other_cpu=516.1/783 OTHER_LOAD
+[2026-12-22 11:57] 417/450 P1_S17_azf
+    -> status=107 obj=210.86 time=3600.16 wall=3,601s other_cpu=467.5/674 OTHER_LOAD
+[2026-12-22 12:57] 418/450 P1_S18_azf
+    -> status=107 obj=145.82 time=3600.11 wall=3,602s other_cpu=458.9/710 OTHER_LOAD
+[2026-12-22 13:57] 419/450 P1_S19_azf
+    -> status=107 obj=206.21 time=3600.11 wall=3,601s other_cpu=385.7/817 OTHER_LOAD
+[2026-12-22 14:57] 420/450 P1_S20_azf
+    -> status=107 obj=204.49 time=3600.09 wall=3,601s other_cpu=319.4/662 OTHER_LOAD
+[2026-12-22 15:57] runner finished

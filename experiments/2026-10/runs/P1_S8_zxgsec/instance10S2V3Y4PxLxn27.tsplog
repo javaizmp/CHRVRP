@@ -10,13 +10,13 @@ Lazy constraint(s) or lazy constraint/branch callback is present.
     Disabling presolve reductions that prevent crushing forms (CPX_PARAM_PREREFORM).
          Disabling repeat represolve because of lazy constraint/incumbent callback.
 Tried aggregator 2 times.
-MIP Presolve eliminated 384 rows and 276 columns.
-MIP Presolve modified 150 coefficients.
+MIP Presolve eliminated 381 rows and 276 columns.
+MIP Presolve modified 154 coefficients.
 Aggregator did 6 substitutions.
 Reduced MIP has 444 rows, 439 columns, and 2847 nonzeros.
 Reduced MIP has 438 binaries, 0 generals, 0 SOSs, and 0 indicators.
-Presolve time = 0.00 sec. (3.85 ticks)
-Probing time = 0.00 sec. (2.22 ticks)
+Presolve time = 0.00 sec. (3.86 ticks)
+Probing time = 0.02 sec. (2.22 ticks)
 Clique table members: 1447.
 MIP emphasis: balance optimality and feasibility.
 MIP search method: traditional branch-and-cut.
@@ -35,7 +35,7 @@ Root relaxation solution time = 0.00 sec. (12.80 ticks)
 *     0+    0                          139.2859      100.5032            27.84%
 *     0+    0                          135.4238      100.5032            25.79%
       0     2      100.7876    69      135.4238      100.5032      488   25.79%                        0             0
-Elapsed time = 0.08 sec. (117.87 ticks, tree = 0.02 MB, solutions = 3)
+Elapsed time = 0.08 sec. (117.84 ticks, tree = 0.02 MB, solutions = 3)
 *     1+    1                          127.6286      101.2786            20.65%
 *    79+   19                          118.9814      107.2761             9.84%
 
@@ -46,10 +46,10 @@ Gomory fractional cuts applied:  1
 User cuts applied:  4
 
 Root node processing (before b&c):
-  Real time             =    0.08 sec. (117.60 ticks)
+  Real time             =    0.08 sec. (117.57 ticks)
 Parallel b&c, 6 threads:
-  Real time             =    0.09 sec. (131.46 ticks)
-  Sync time (average)   =    0.04 sec.
+  Real time             =    0.11 sec. (131.46 ticks)
+  Sync time (average)   =    0.03 sec.
   Wait time (average)   =    0.00 sec.
                           ------------
-Total (root+branch&cut) =    0.17 sec. (249.06 ticks)
+Total (root+branch&cut) =    0.19 sec. (249.03 ticks)

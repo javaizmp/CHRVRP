@@ -10,17 +10,17 @@
     "threads":  6,
     "status":  "101",
     "obj":  "128.13",
-    "time":  "94.09",
+    "time":  "98.96",
     "gap":  "0.0",
     "bound":  "128.13",
     "nodes":  "775",
     "lp":  "",
-    "wall":  96.3,
+    "wall":  101.2,
     "exit":  null,
     "killed":  false,
-    "other_cpu_mean":  24,
-    "other_cpu_max":  55,
-    "other_top":  "msedgewebview2 WmiPrvSE claude",
+    "other_cpu_mean":  282.1,
+    "other_cpu_max":  591,
+    "other_top":  "python WmiPrvSE System",
     "flag":  "OTHER_LOAD",
-    "start":  "2026-10-19T14:13:01"
+    "start":  "2026-12-21T18:24:50"
 }

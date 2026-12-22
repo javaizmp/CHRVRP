@@ -10,17 +10,17 @@
     "threads":  6,
     "status":  "101",
     "obj":  "112.44",
-    "time":  "0.31",
+    "time":  "0.29",
     "gap":  "0.0",
     "bound":  "112.44",
-    "nodes":  "1063",
+    "nodes":  "681",
     "lp":  "",
     "wall":  1.2,
     "exit":  null,
     "killed":  false,
-    "other_cpu_mean":  69,
-    "other_cpu_max":  69,
-    "other_top":  "System TenorshareUpdateAssistantService WmiPrvSE",
+    "other_cpu_mean":  21,
+    "other_cpu_max":  21,
+    "other_top":  "svchost MsMpEng explorer",
     "flag":  "OTHER_LOAD",
-    "start":  "2026-10-19T13:28:15"
+    "start":  "2026-12-21T17:38:16"
 }

@@ -10,47 +10,48 @@ Lazy constraint(s) or lazy constraint/branch callback is present.
     Disabling presolve reductions that prevent crushing forms (CPX_PARAM_PREREFORM).
          Disabling repeat represolve because of lazy constraint/incumbent callback.
 Tried aggregator 2 times.
-MIP Presolve eliminated 387 rows and 276 columns.
-MIP Presolve modified 199 coefficients.
+MIP Presolve eliminated 384 rows and 276 columns.
+MIP Presolve modified 203 coefficients.
 Aggregator did 6 substitutions.
 Reduced MIP has 441 rows, 439 columns, and 2834 nonzeros.
 Reduced MIP has 438 binaries, 0 generals, 0 SOSs, and 0 indicators.
-Presolve time = 0.00 sec. (4.09 ticks)
+Presolve time = 0.01 sec. (4.10 ticks)
 Probing time = 0.00 sec. (2.21 ticks)
 Clique table members: 1437.
 MIP emphasis: balance optimality and feasibility.
 MIP search method: traditional branch-and-cut.
 Parallel mode: deterministic, using up to 6 threads.
-Root relaxation solution time = 0.01 sec. (12.62 ticks)
+Root relaxation solution time = 0.00 sec. (12.62 ticks)
 
         Nodes                                         Cuts/
    Node  Left     Objective  IInf  Best Integer    Best Bound    ItCnt     Gap         Variable B NodeID Parent  Depth
 
       0     0       93.8417    70                     93.8417      420         
 *     0+    0                          198.7523       93.8417            52.78%
-      0     0       98.2156    75      198.7523      Cuts: 24      572   50.58%
-      0     0      100.3340    67      198.7523      Cuts: 13      612   49.52%
-      0     0      100.4021    65      198.7523   ZeroHalf: 3      623   49.48%
-      0     0      100.5253    73      198.7523   ZeroHalf: 6      631   49.42%
-      0     0      100.6417    63      198.7523   ZeroHalf: 2      635   49.36%
-      0     0      100.7717    79      198.7523       Cuts: 3      645   49.30%
-      0     0      100.8683    67      198.7523   ZeroHalf: 1      656   49.25%
-*     0+    0                          161.6894      100.8683            37.62%
-*     0+    0                          145.2424      100.8683            30.55%
-      0     2      100.8683    67      145.2424      100.8683      656   30.55%                        0             0
-Elapsed time = 0.09 sec. (136.01 ticks, tree = 0.02 MB, solutions = 3)
-*     6     5      integral     0      116.1010      104.8513      947    9.69%    x_11_104_108 U     17     11      3
+      0     0       98.2156    75      198.7523      Cuts: 24      579   50.58%
+      0     0      100.1155    64      198.7523      Cuts: 10      626   49.63%
+      0     0      100.5200    65      198.7523       Cuts: 4      642   49.42%
+      0     0      100.5886    75      198.7523   ZeroHalf: 3      646   49.39%
+      0     0      100.7360    70      198.7523   ZeroHalf: 2      648   49.32%
+      0     0      100.8135    80      198.7523   ZeroHalf: 3      655   49.28%
+      0     0      100.8259    75      198.7523   ZeroHalf: 5      660   49.27%
+*     0+    0                          161.6894      100.8259            37.64%
+      0     0      100.8264    87      161.6894   ZeroHalf: 2      663   37.64%
+*     0+    0                          157.0267      100.8264            35.79%
+      0     2      100.8264    87      157.0267      100.8264      663   35.79%                        0             0
+Elapsed time = 0.11 sec. (150.10 ticks, tree = 0.02 MB, solutions = 3)
+*    15+    4                          116.1010      104.5814             9.92%
 
 Implied bound cuts applied:  2
-Zero-half cuts applied:  7
+Zero-half cuts applied:  9
 Gomory fractional cuts applied:  2
-User cuts applied:  9
+User cuts applied:  5
 
 Root node processing (before b&c):
-  Real time             =    0.09 sec. (135.74 ticks)
+  Real time             =    0.12 sec. (149.80 ticks)
 Parallel b&c, 6 threads:
-  Real time             =    0.09 sec. (115.91 ticks)
+  Real time             =    0.09 sec. (89.07 ticks)
   Sync time (average)   =    0.04 sec.
   Wait time (average)   =    0.00 sec.
                           ------------
-Total (root+branch&cut) =    0.19 sec. (251.65 ticks)
+Total (root+branch&cut) =    0.22 sec. (238.87 ticks)

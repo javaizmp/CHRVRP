@@ -1,7 +1,7 @@
 SUMMARY ######### current_val,sol_status,total_time,last_gap,last_bound,nodes 
-312.75
+210.86
 107
-3600.14
-0.75
+3600.16
+0.63
 77.28
-252
+2279
